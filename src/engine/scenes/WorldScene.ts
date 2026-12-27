@@ -232,6 +232,7 @@ export class WorldScene extends Phaser.Scene {
         const f = e as FoeEntity;
         const img = this.add2(this.add.image(f.x, f.y, 'act:none').setOrigin(0.5, 1));
         this.setOw(img, f.actor, 'down', 'idle');
+        if (f.silhouette) img.setTintFill(0x0b0d16).setAlpha(0.85);
         const shadow = this.add2(this.add.ellipse(f.x, f.y - 1, 40, 10, 0x000000, 0.35).setDepth(2));
         const label = this.add2(this.add.text(f.x, f.y - img.displayHeight - 4, f.story ? '!!' : '!', { fontFamily: 'monospace', fontSize: '16px', color: '#ff6a5a', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(f.y + 2));
         return { e, obj: img, label, shadow };

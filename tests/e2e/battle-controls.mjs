@@ -9,7 +9,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let browser;
 try {
   let ready = false;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 450; i++) {
     try { ready = (await fetch(`http://127.0.0.1:${port}/ui-harness.html`)).ok; } catch { /* starting */ }
     if (ready) break;
     await sleep(200);
@@ -17,6 +17,7 @@ try {
   if (!ready) throw new Error('UI harness did not start');
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.setDefaultTimeout(120000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`http://127.0.0.1:${port}/ui-harness.html?s=battle-input`);

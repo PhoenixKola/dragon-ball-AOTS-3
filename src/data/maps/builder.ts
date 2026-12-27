@@ -53,7 +53,7 @@ export class MB {
     this.entities.push(...ents);
     return this;
   }
-  build(o: { spawn: { x: number; y: number }; music: string; encounters?: string; encounterRate?: number; weather?: MapDef['weather']; light?: string }): MapDef {
+  build(o: { spawn: { x: number; y: number }; music: MapDef['music']; encounters?: string; encounterRate?: number; weather?: MapDef['weather']; light?: string }): MapDef {
     return {
       id: this.id, name: this.name, width: this.width, height: this.height, tiles: this.tiles.map((r) => r.join('')), props: this.props, entities: this.entities,
       spawn: o.spawn, music: o.music, encounters: o.encounters, encounterRate: o.encounterRate, weather: o.weather ?? 'none', light: o.light, region: this.region,
@@ -68,8 +68,8 @@ const at = (tx: number, ty: number): P => T(tx, ty);
 export const npc = (id: string, name: string, actor: string, tx: number, ty: number, script: Step[], o: { facing?: 'up' | 'down' | 'left' | 'right'; when?: string; story?: string; wander?: number } = {}): Entity => ({
   kind: 'npc', id, name, actor, ...at(tx, ty), script, facing: o.facing ?? 'down', when: o.when, story: o.story, wander: o.wander,
 });
-export const foe = (id: string, name: string, actor: string, tx: number, ty: number, o: { story?: string; fight?: string; script?: Step[]; when?: string; patrol?: { dx: number; dy: number }; aggro?: number } = {}): Entity => ({
-  kind: 'foe', id, name, actor, ...at(tx, ty), story: o.story, fight: o.fight ? { stage: o.fight } : undefined, script: o.script, when: o.when, patrol: o.patrol, aggro: o.aggro,
+export const foe = (id: string, name: string, actor: string, tx: number, ty: number, o: { story?: string; fight?: string; script?: Step[]; when?: string; patrol?: { dx: number; dy: number }; aggro?: number; silhouette?: boolean } = {}): Entity => ({
+  kind: 'foe', id, name, actor, ...at(tx, ty), story: o.story, fight: o.fight ? { stage: o.fight } : undefined, script: o.script, when: o.when, patrol: o.patrol, aggro: o.aggro, silhouette: o.silhouette,
 });
 export const exit = (id: string, tx: number, ty: number, tw: number, th: number, to: { map: string; x: number; y: number; facing?: 'up' | 'down' | 'left' | 'right' }, o: { requires?: string; lockedText?: string; when?: string } = {}): Entity => ({
   kind: 'exit', id, x: tx * 32, y: ty * 32, w: tw * 32, h: th * 32, to: { map: to.map, x: to.x, y: to.y, facing: to.facing }, requires: o.requires, lockedText: o.lockedText, when: o.when,

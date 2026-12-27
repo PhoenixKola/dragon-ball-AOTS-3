@@ -11,7 +11,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -45,7 +45,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -62,7 +62,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -79,7 +79,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -96,13 +96,115 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
  },
  {
   "pol": "average",
+  "seed": 1,
+  "completed": 30,
+  "total": 30,
+  "defeats": 0,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "average",
+  "seed": 2,
+  "completed": 30,
+  "total": 30,
+  "defeats": 2,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "average",
+  "seed": 3,
+  "completed": 30,
+  "total": 30,
+  "defeats": 4,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "average",
+  "seed": 4,
+  "completed": 30,
+  "total": 30,
+  "defeats": 0,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "average",
+  "seed": 5,
+  "completed": 30,
+  "total": 30,
+  "defeats": 0,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "average",
+  "seed": 6,
+  "completed": 30,
+  "total": 30,
+  "defeats": 0,
+  "failed": null,
+  "level": {
+   "goku": 22,
+   "gohan": 23,
+   "vegeta": 22,
+   "piccolo": 21,
+   "trunks": 22,
+   "krillin": 21,
+   "tien": 21
+  }
+ },
+ {
+  "pol": "occasional",
   "seed": 1,
   "completed": 30,
   "total": 30,
@@ -119,11 +221,11 @@
   }
  },
  {
-  "pol": "average",
+  "pol": "occasional",
   "seed": 2,
   "completed": 30,
   "total": 30,
-  "defeats": 1,
+  "defeats": 4,
   "failed": null,
   "level": {
    "goku": 22,
@@ -136,11 +238,11 @@
   }
  },
  {
-  "pol": "average",
+  "pol": "occasional",
   "seed": 3,
   "completed": 30,
   "total": 30,
-  "defeats": 0,
+  "defeats": 4,
   "failed": null,
   "level": {
    "goku": 22,
@@ -153,7 +255,7 @@
   }
  },
  {
-  "pol": "average",
+  "pol": "occasional",
   "seed": 4,
   "completed": 30,
   "total": 30,
@@ -170,113 +272,11 @@
   }
  },
  {
-  "pol": "average",
-  "seed": 5,
-  "completed": 30,
-  "total": 30,
-  "defeats": 0,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 22,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
-  "pol": "average",
-  "seed": 6,
-  "completed": 30,
-  "total": 30,
-  "defeats": 0,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 23,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
-  "pol": "occasional",
-  "seed": 1,
-  "completed": 30,
-  "total": 30,
-  "defeats": 2,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 23,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
-  "pol": "occasional",
-  "seed": 2,
-  "completed": 30,
-  "total": 30,
-  "defeats": 2,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 23,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
-  "pol": "occasional",
-  "seed": 3,
-  "completed": 30,
-  "total": 30,
-  "defeats": 0,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 23,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
-  "pol": "occasional",
-  "seed": 4,
-  "completed": 30,
-  "total": 30,
-  "defeats": 1,
-  "failed": null,
-  "level": {
-   "goku": 22,
-   "gohan": 23,
-   "vegeta": 22,
-   "piccolo": 21,
-   "trunks": 22,
-   "krillin": 21,
-   "tien": 21
-  }
- },
- {
   "pol": "occasional",
   "seed": 5,
   "completed": 30,
   "total": 30,
-  "defeats": 2,
+  "defeats": 0,
   "failed": null,
   "level": {
    "goku": 22,
@@ -317,7 +317,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -334,7 +334,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -351,7 +351,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -368,7 +368,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -385,7 +385,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }
@@ -402,7 +402,7 @@
    "gohan": 23,
    "vegeta": 22,
    "piccolo": 21,
-   "trunks": 23,
+   "trunks": 22,
    "krillin": 21,
    "tien": 21
   }

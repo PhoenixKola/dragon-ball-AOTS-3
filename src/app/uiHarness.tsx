@@ -4,9 +4,10 @@ import { App } from './App';
 import { input } from '../systems/input';
 import { DEFAULT_SETTINGS, bindApi, uiStore, type BattleView, type Commands, type FighterView, type SessionApi, type UISnapshot } from './store';
 import { COMBOS } from '../data/items';
+import { MAPS } from '../data/maps';
 import { SKILLS } from '../data/skills';
 import { BEATS, BEAT_INDEX } from '../data/story';
-import { newGameState, type GameState, maxStats, availableHeroes } from '../systems/gameState';
+import { newGameState, type GameState, maxStats } from '../systems/gameState';
 import { addItem, equipAccessory, joinHero, leaveHero, restParty, setLoadout, setParty, trainStat, refundTraining, useFieldItem, buyItem, sellItem, grantXp } from '../systems/progression';
 import type { RewardSummary } from '../systems/progression';
 import type { SlotInfo } from '../systems/save';
@@ -26,6 +27,9 @@ function midGame(beatId: string): GameState {
   leaveHero(g, 'goku');
   setParty(g, ['trunks', 'gohan', 'vegeta']);
   for (const h of HERO_IDS) grantXp(g, h, 900);
+  g.mapId = 'gingertown';
+  g.x = MAPS.gingertown.spawn.x;
+  g.y = MAPS.gingertown.spawn.y;
   g.zeni = 2840;
   addItem(g, 'senzu_small', 5);
   addItem(g, 'ki_capsule', 3);
@@ -51,7 +55,7 @@ const SLOTS: SlotInfo[] = [
 ];
 
 const base = (): UISnapshot => ({
-  ...uiStore.get(), version: 1, screen: 'world', overlay: null, game, settings, assetsReady: true, slots: SLOTS, hasSave: true, hudMap: 'Ginger Town',
+  ...uiStore.get(), version: 1, worldMap: { mapId: game.mapId, x: game.x, y: game.y, facing: game.facing, viewport: { x: 2, y: 2, w: 20, h: 11 } }, screen: 'world', overlay: null, game, settings, assetsReady: true, slots: SLOTS, hasSave: true, hudMap: 'Ginger Town',
   hudObjective: { text: BEATS[game.beat].objective, where: 'Ginger Town: The evacuation road at the town\'s east end.' }, toasts: [], dialogue: null, choice: null, card: null, caption: null, battle: null, rewards: null, shop: null, travel: null, defeat: null, confirm: null, scriptActive: false, prompt: null, note: null, fullscreen: false,
 });
 
@@ -83,8 +87,8 @@ function battleView(phase: BattleView['phase']): BattleView {
       F('e:1:cell-probe', 'Cell Probe', 'enemy', 'cell-probe', 90, 180),
     ],
     phase, currentUid: 'h:trunks', turnOrder: ['h:trunks', 'e:0:cell-imperfect', 'h:gohan', 'e:1:cell-probe', 'h:vegeta'],
-    log: ['Round 4', 'Imperfect Cell: its tail opens hungrily toward a fighter!', 'Perfect Guard! Gohan takes 6.', 'Trunks uses Burning Attack.', 'Imperfect Cell regenerates 120 HP.', 'Gohan is held by Cell\'s tail!'],
-    guard: phase === 'guard' ? { id: 1, targetUid: 'h:gohan', attackerUid: 'e:0:cell-imperfect', label: 'Tail Absorption', openAt: 1000, impactAt: 1900, closeAt: 2100, slot: 2, hitIndex: 0, hits: 1 } : null,
+    log: ['Round 4', 'Imperfect Cell opens its tail hungrily toward a fighter!', 'Perfect Guard! Gohan takes 6.', 'Trunks uses Burning Attack.', 'Imperfect Cell regenerates 120 HP.', 'Gohan is held by Cell\'s tail!'],
+    guard: phase === 'guard' ? { id: 1, targetUid: 'h:gohan', attackerUid: 'e:0:cell-imperfect', label: 'Tail Absorption', openAt: 1000, impactAt: 1900, closeAt: 2100, slot: 2, hitIndex: 0, hits: 1, goodMs: 210, perfectMs: 85 } : null,
     commands: phase === 'input' ? commands : null, paused: false, banner: phase === 'guard' ? 'Tail Absorption' : null, tutorial: scene === 'battle-tutorial' ? 'Press the guard key when the ring closes. A Perfect Guard cuts damage by 80%.' : null,
     battleClock: phase === 'guard' ? 1700 : 0, outcome: phase === 'ended' ? { outcome: 'victory', reason: 'enemies defeated' } : null, roundsGoal: 4,
   };
@@ -122,9 +126,13 @@ function apply() {
     confirm: () => push({ overlay: 'confirm', confirm: { title: 'Leave the area?', body: 'You cannot return until the story allows it.', yes: 'Go', no: 'Stay' } }),
     dialogue: () => push({ scriptActive: true, dialogue: { id: 1, who: 'piccolo', name: 'Piccolo', actor: 'piccolo-base', color: '#72b878', text: 'Clothing in the street. No bodies. Something took the people whole, and it is not finished.' } }),
     'dialogue-narrator': () => push({ scriptActive: true, dialogue: { id: 2, who: 'narrator', name: '', actor: 'narrator', color: '#aaaaaa', text: 'You pull the cable out of the relay. Its light dies.' } }),
+    'dialogue-shout': () => push({ scriptActive: true, dialogue: { id: 3, who: 'gohan-ssj2', name: 'Gohan', actor: 'gohan-ssj2', color: '#ffd84f', mood: 'shout', text: 'That is enough! You will not touch them again!' } }),
+    'dialogue-thought': () => push({ scriptActive: true, history: Array.from({ length: 14 }, (_, i) => ({ id: 100 + i, name: i % 3 ? 'Trunks' : 'Dende', color: i % 3 ? '#95a8f5' : '#8fe39a', text: 'The timeline I came from never had this moment. I should be careful with it.' })), dialogue: { id: 4, who: 'dende', name: 'Dende', actor: 'kami', color: '#8fe39a', monogram: 'D', mood: 'thought', text: 'Kami stood here for three hundred years. I have been here since breakfast.' } }),
+    'card-chapter': () => push({ scriptActive: true, card: { id: 2, text: 'The Androids Arrive', sub: 'Chapter 1' } }),
+    'menu-map': () => push({ overlay: 'menu' }),
     choice: () => push({ scriptActive: true, choice: { id: 1, prompt: 'Enter the Cell Games arena?', choices: ['Not yet', 'Show me what I can still do', 'I\'m ready'] } }),
     card: () => push({ scriptActive: true, card: { id: 1, text: 'THREE YEARS LATER', sub: 'Capsule Corporation, West City' } }),
-    caption: () => push({ scriptActive: true, caption: 'Another world — King Kai\'s small planet, far from Earth.' }),
+    caption: () => push({ scriptActive: true, caption: 'Another world. King Kai\'s small planet, far from Earth.' }),
     toast: () => push({ toasts: [{ id: 1, text: 'Obtained Lab Medicine' }, { id: 2, text: 'Quest started' }] }),
     'battle-input': () => push({ screen: 'battle', battle: battleView('input') }),
     'battle-skills': () => push({ screen: 'battle', battle: battleView('input') }),
@@ -149,7 +157,7 @@ const submitted: unknown[] = [];
 const mock: SessionApi = {
   newGame: () => {}, continueGame: () => {}, loadSlot: () => true, saveSlot: () => ({ ok: true }), deleteSlot: () => {}, exportSlot: () => {}, importFile: () => ({ ok: true }), toTitle: () => {}, refreshSlots: () => {},
   openMenu: () => push({ overlay: 'menu' }), closeOverlay: () => uiStore.patch({ overlay: null }), openOverlay: (o) => uiStore.patch({ overlay: o }),
-  confirm: async () => true, resolveConfirm: () => uiStore.patch({ overlay: null, confirm: null }), advanceDialogue: () => uiStore.patch({ dialogue: null }), skipDialogue: () => uiStore.patch({ dialogue: null }), chooseOption: () => uiStore.patch({ choice: null }),
+  confirm: async () => true, resolveConfirm: () => uiStore.patch({ overlay: null, confirm: null }), advanceDialogue: () => uiStore.patch({ dialogue: null }), skipDialogue: () => uiStore.patch({ dialogue: null }), dismissCard: () => uiStore.patch({ card: null }), chooseOption: () => uiStore.patch({ choice: null }),
   updateSettings: (p) => { Object.assign(settings, p); sync(); }, toggleFullscreen: () => uiStore.patch({ fullscreen: !uiStore.get().fullscreen }), toggleMinimap: () => uiStore.patch({ minimapOpen: !uiStore.get().minimapOpen }),
   setParty: (h) => { const r = setParty(game, h); sync(); return r; },
   setLoadout: (h, s, k) => { const r = setLoadout(game, h, s, k); sync(); return r; },
@@ -170,7 +178,6 @@ input.attach();
 (window as unknown as { __ui: typeof uiStore }).__ui = uiStore;
 restParty(game);
 game.roster.trunks.hp = Math.round(maxStats(game, 'trunks').hp * 0.6);
-void availableHeroes;
 apply();
 createRoot(document.getElementById('root')!).render(<App />);
 

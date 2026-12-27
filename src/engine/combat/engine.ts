@@ -1,3 +1,4 @@
+import type { SfxKey } from '../audio/types';
 import { COMBOS, ITEMS } from '../../data/items';
 import { ENEMIES } from '../../data/enemies';
 import { FORMS, HERO_FORMS, HEROES } from '../../data/heroes';
@@ -42,7 +43,7 @@ interface HitSpec {
   hitIndex: number;
   hits: number;
   vfx: string;
-  sfx?: string;
+  sfx?: SfxKey;
   label: string;
   skillId?: string;
   atkOverride?: number;
@@ -1171,7 +1172,7 @@ export class Battle {
       }
     }
     if (chance < 1 && this.rng.next() > chance) {
-      this.log(`${t.name} resists ${ap.kind}.`);
+      this.log(`${t.name} resists the effect.`);
       this.emit({ t: 'resist', uid: t.uid, kind: ap.kind });
       return false;
     }
@@ -1297,7 +1298,7 @@ export class Battle {
       f.charging = { skillId: m.id, turnsLeft: m.charge };
       this.emit({ t: 'telegraph', uid: f.uid, text: m.telegraph ?? `${f.name} is charging ${m.name}!` });
       this.emit({ t: 'clip', uid: f.uid, clip: 'charge', vfx: 'charge', sfx: 'telegraph' });
-      this.log(`${f.name}: ${m.telegraph ?? `charges ${m.name}`}`);
+      this.log(`${f.name} ${m.telegraph ?? `charges ${m.name}`}`);
       return;
     }
     const targets = this.pickTargets(f, m);

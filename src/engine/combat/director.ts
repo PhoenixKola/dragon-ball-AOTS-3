@@ -1,3 +1,4 @@
+import type { SfxKey } from '../audio/types';
 import type { BattleView, FighterView, GuardCue, Settings } from '../../app/store';
 import type { BattleAction, BattleEvent, ClipId, Element, Fighter, FormId, GuardGrade, PendingHit, StatusKind } from '../../types';
 import { buildCommands } from './commands';
@@ -15,13 +16,13 @@ export interface BattleStage {
   setup(fighters: FighterView[]): Promise<void>;
   /** reinforcements joining mid-battle */
   spawn(fighters: FighterView[]): Promise<void>;
-  clip(uid: string, clip: ClipId, vfx: string, sfx: string, targetUid?: string, element?: Element, skillId?: string, targetUids?: string[]): Promise<void>;
+  clip(uid: string, clip: ClipId, vfx: string, sfx: SfxKey, targetUid?: string, element?: Element, skillId?: string, targetUids?: string[]): Promise<void>;
   /** attacker starts moving toward the target; contact happens `ms` later */
   approach(attackerUid: string, targetUid: string, ms: number, label: string): void;
   incomingCue(hit: PendingHit, ms: number): void;
   hit(e: Extract<BattleEvent, { t: 'hit' }>): Promise<void>;
   miss(e: Extract<BattleEvent, { t: 'miss' }>): Promise<void>;
-  resist(uid: string, kind: StatusKind): void;
+  resist(uid: string): void;
   heal(uid: string, amount: number): Promise<void>;
   ki(uid: string, amount: number): Promise<void>;
   ko(uid: string): Promise<void>;
@@ -148,6 +149,7 @@ export class BattleDirector {
     await this.maybeTutorials(f);
     this.stage.turn(f.uid);
     for (;;) {
+      this.skip(false);
       this.pushView({ phase: 'input', currentUid: f.uid, commands: buildCommands(b), banner: null });
       const action = await this.host.nextAction();
       const res = b.submit(action);
@@ -181,7 +183,7 @@ export class BattleDirector {
   private async guardWindow() {
     const b = this.battle;
     const p = b.pending!;
-    const target = this.fighters.get(p.targetUid)!;
+
     const heroes = b.heroes();
     const slot = Math.max(1, heroes.findIndex((h) => h.uid === p.targetUid) + 1);
     if (!this.tutorialsSeen.has('tut:guard') && this.host.settings().showTutorials) {
@@ -195,7 +197,8 @@ export class BattleDirector {
     const openAt = this.clock.now();
     const impactAt = openAt + lead;
     const closeAt = impactAt + this.tracker.lateMs;
-    const cue: GuardCue = { id: this.cueSeq++, targetUid: p.targetUid, attackerUid: p.attackerUid, label: p.label, openAt, impactAt, closeAt, slot, hitIndex: p.hitIndex, hits: p.hits };
+    const timing = this.guardSettings();
+    const cue: GuardCue = { id: this.cueSeq++, targetUid: p.targetUid, attackerUid: p.attackerUid, label: p.label, openAt, impactAt, closeAt, slot, hitIndex: p.hitIndex, hits: p.hits, goodMs: timing.goodMs, perfectMs: timing.perfectMs };
     this.currentCue = cue;
     this.tracker.clear(p.targetUid);
     this.pushView({ phase: 'guard', guard: cue, commands: null });
@@ -212,7 +215,7 @@ export class BattleDirector {
     this.stage.guardCue(null);
     this.stage.guardResult(p.targetUid, grade);
     this.pushView({ phase: 'anim', guard: null });
-    void target;
+
     b.provideGuard(grade);
   }
 
@@ -223,7 +226,11 @@ export class BattleDirector {
 
   private upd(uid: string, fn: (f: FighterView) => void) {
     const f = this.fighters.get(uid);
-    if (f) fn(f);
+    if (!f) return;
+    // published views are immutable: a changed fighter is a new object, so the HUD can skip the unchanged ones
+    const next = { ...f, statuses: [...f.statuses] };
+    fn(next);
+    this.fighters.set(uid, next);
   }
 
   private async playOne(e: BattleEvent): Promise<void> {
@@ -271,7 +278,7 @@ export class BattleDirector {
         await this.wait(200);
         return;
       case 'resist':
-        this.stage.resist(e.uid, e.kind);
+        this.stage.resist(e.uid);
         return;
       case 'heal':
         await this.stage.heal(e.uid, e.amount);
@@ -319,7 +326,7 @@ export class BattleDirector {
         const statuses = this.battle.get(e.uid)?.statuses.map((s) => ({ kind: s.kind, turns: s.turns, power: s.power })) ?? prev?.statuses ?? [];
         if (prev) {
           const formChanged = prev.form !== e.form || prev.actor !== e.actor;
-          Object.assign(prev, { hp: e.hp, maxHp: e.maxHp, ki: e.ki, maxKi: e.maxKi, rage: e.rage, alive: e.alive, form: e.form, actor: e.actor, name: e.name, sparking: e.sparking, charging: e.charging, statuses });
+          this.upd(e.uid, (f) => Object.assign(f, { hp: e.hp, maxHp: e.maxHp, ki: e.ki, maxKi: e.maxKi, rage: e.rage, alive: e.alive, form: e.form, actor: e.actor, name: e.name, sparking: e.sparking, charging: e.charging, statuses }));
           if (formChanged) await this.stage.form(e.uid, e.form, e.actor);
         }
         this.pushView();

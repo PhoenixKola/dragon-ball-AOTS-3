@@ -23,7 +23,7 @@ const clone = (s: GameState): GameState => JSON.parse(JSON.stringify(s));
 /** advance the state through beats by running the real post-scripts' state effects headlessly */
 const host: ScriptHost = {
   say: async () => {}, card: async () => {}, cutscene: async () => {}, ask: async () => 0, warp: async () => {}, music: () => {}, sfx: () => {}, toast: () => {},
-  battle: async () => { throw new Error('no battle'); }, autosave: () => {}, hideEntity: () => {},
+  battle: async () => { throw new Error('no battle'); }, autosave: () => {}, hideEntity: () => {}, credits: async () => {},
 };
 async function advanceTo(s: GameState, beatId: string) {
   while (BEATS[s.beat] && BEATS[s.beat].id !== beatId) {

@@ -11,7 +11,7 @@ const PROB = { attentive: [0.55, 0.35], average: [0.15, 0.45], occasional: [0.1,
 const MAX_MIN = Number(process.env.MAX_MIN || 40);
 const POSTGAME_ID = process.env.POSTGAME_ID || 'SIM_JUNIORS';
 const t0 = Date.now();
-const t = await launch({ width: Number(process.env.PILOT_WIDTH || 1280), height: Number(process.env.PILOT_HEIGHT || 720), port: 4181 });
+const t = await launch({ width: Number(process.env.PILOT_WIDTH || 1280), height: Number(process.env.PILOT_HEIGHT || 720), port: Number(process.env.PLAY_PORT || 4181) });
 const { page } = t;
 const log = [];
 const L = (m) => { const line = `[${((Date.now() - t0) / 1000).toFixed(0)}s] ${m}`; console.log(line); log.push(line); };
@@ -197,6 +197,7 @@ async function battleStep(s) {
 async function overlayStep(s) {
   await release();
   const o = s.overlay;
+  if (o === 'credits') { await shot(page, 'credits', 'tests/logs/screens/playthrough'); await page.keyboard.press('Enter'); await page.waitForTimeout(300); return true; }
   if (o === 'rewards') { await page.keyboard.press('Enter'); await page.waitForTimeout(150); return true; }
   if (o === 'defeat') { L('DEFEAT -> retry'); await page.getByRole('button', { name: /retry/i }).first().click(); return true; }
   if (o === 'travel') return false;
@@ -394,8 +395,8 @@ L('page errors: ' + JSON.stringify(t.errors));
 const external = t.requests.filter((u) => !u.startsWith('http://127.0.0.1') && !u.startsWith('data:') && !u.startsWith('blob:'));
 L('external requests: ' + JSON.stringify(external));
 mkdirSync('tests/logs', { recursive: true });
-writeFileSync(`tests/logs/e2e-playthrough-${POLICY}.json`, JSON.stringify({ policy: POLICY, final, beatLog, errors: t.errors, externalRequests: external, minutes: (Date.now() - t0) / 60000, log }, null, 1));
+writeFileSync(`tests/logs/e2e-playthrough-${process.env.START_SAVE ? 'fromsave-' : ''}${POLICY}.json`, JSON.stringify({ policy: POLICY, final, beatLog, errors: t.errors, externalRequests: external, minutes: (Date.now() - t0) / 60000, log }, null, 1));
 await t.close();
 const postgameOk = !process.env.POSTGAME || !!final.postgame?.[POSTGAME_ID];
-const storySweepOk = !process.env.CAPTURE_STORY_SWEEP || seenCutscenes.size === 15;
+const storySweepOk = !process.env.CAPTURE_STORY_SWEEP || seenCutscenes.size === 32;
 process.exit((final.beat >= 30 || postgameOk && process.env.POSTGAME || (CAPTURE_MAPS_ONLY && seenMaps.size === 12) || (process.env.CAPTURE_VFX && impactCaptureDone) || (process.env.CAPTURE_HELLZONE && hellzoneCaptureDone) || (process.env.CAPTURE_ABSORB && absorbCaptureDone) || (process.env.CAPTURE_PILOT && pilotG05 >= 3) || (process.env.CAPTURE_TRANSFORM && transformCaptureDone && transformBattleDone)) && storySweepOk && !t.errors.length && !external.length ? 0 : 1);

@@ -97,6 +97,7 @@ export class HeadlessHost implements ControllerHost {
   }
   music() {}
   sfx() {}
+  async credits() {}
   toast(t: string) {
     this.toasts.push(t);
   }

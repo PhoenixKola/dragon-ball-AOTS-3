@@ -5,6 +5,7 @@ import { ITEMS } from '../data/items';
 import { SKILLS } from '../data/skills';
 import type { FormId, HeroId, SkillDef, StatusKind, TargetMode } from '../types';
 
+export const heroShortName = (name: string): string => name.replace('Future ', '');
 export const heroName = (h: string): string => HEROES[h as HeroId]?.name ?? h;
 
 export const STATUS_INFO: Record<StatusKind, { short: string; label: string; desc: string }> = {
@@ -77,13 +78,13 @@ export const FLAG_NOTES: Record<string, string> = {
   vegeta_ascended_unlocked: 'Vegeta mastered the Ascended Super Saiyan form.',
   trunks_ssj_unlocked: 'Trunks can now go Super Saiyan.',
   trunks_ultra_unlocked: 'Trunks learned the Ultra Super Saiyan form (strong but slow).',
-  piccolo_kami_merged: 'Piccolo merged with Kami — permanent stat boost.',
+  piccolo_kami_merged: 'Piccolo merged with Kami. All his stats are permanently higher.',
   goku_recovered: 'Goku has recovered and rejoins the party.',
 };
 
 export const DIFFICULTY_TEXT = {
-  easy: 'Easy: enemies deal much less damage, extra XP, and a wider Active Guard window by default.',
-  normal: 'Normal: the intended challenge. Charged, telegraphed, multi-hit and heavy attacks offer Active Guard; ordinary hits are passively braced.',
+  easy: 'Enemies hit much softer, you earn extra XP, and the Active Guard window is wider.',
+  normal: 'The intended challenge. Time your Active Guard against charged and heavy attacks.',
 };
 
 /* ------------------------------------------------------------------ icons: every entry always has a URL or a glyph */

@@ -1,121 +1,39 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { input, type Action } from '../systems/input';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { portraitUrl } from '../engine/assets';
-import { speakerOf } from '../data/speakers';
 import type { GlyphKey, IconRef } from './helpers';
+import { useNav } from './nav';
 
+export { useNav };
 export const cx = (...a: (string | false | null | undefined)[]): string => a.filter(Boolean).join(' ');
 
-/* ------------------------------------------------------------------ keyboard / gamepad navigation */
-export interface NavOptions {
-  onBack?: () => void;
-  onMenu?: () => void;
-  onTab?: (d: -1 | 1) => void;
-  active?: boolean;
-  /** re-focus the first item when this key changes */
-  focusKey?: string | number;
-}
-
-const navItems = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>('[data-nav]')).filter((e) => !e.hasAttribute('hidden') && e.getClientRects().length > 0);
-
-function stepRange(el: HTMLInputElement, dir: 1 | -1) {
-  const step = parseFloat(el.step || '1') || 1;
-  const min = parseFloat(el.min || '0');
-  const max = parseFloat(el.max || '100');
-  const v = Math.max(min, Math.min(max, parseFloat(el.value) + dir * step));
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-  setter?.call(el, String(v));
-  el.dispatchEvent(new Event('input', { bubbles: true }));
-}
-
-/** Registers an input-stack handler that moves DOM focus between `[data-nav]` elements inside `ref`. */
-export function useNav(ref: RefObject<HTMLElement | null>, o: NavOptions = {}): void {
-  const opt = useRef(o);
-  opt.current = o;
-  useEffect(() => {
-    const pop = input.push((a: Action) => {
-      const cfg = opt.current;
-      if (cfg.active === false) return false;
-      const root = ref.current;
-      if (!root) return false;
-      const act = document.activeElement as HTMLElement | null;
-      const move = (d: number) => {
-        const items = navItems(root);
-        if (!items.length) return;
-        const i = act ? items.indexOf(act) : -1;
-        const next = items[i < 0 ? (d > 0 ? 0 : items.length - 1) : (i + d + items.length) % items.length];
-        next.focus();
-        next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      };
-      switch (a) {
-        case 'up': move(-1); return true;
-        case 'down': move(1); return true;
-        case 'left':
-        case 'right':
-          if (act instanceof HTMLInputElement && act.type === 'range') stepRange(act, a === 'left' ? -1 : 1);
-          else move(a === 'left' ? -1 : 1);
-          return true;
-        case 'confirm':
-          if (act && root.contains(act) && act.hasAttribute('data-nav')) act.click();
-          else navItems(root)[0]?.click();
-          return true;
-        case 'back':
-          cfg.onBack?.();
-          return true;
-        case 'menu':
-          if (cfg.onMenu) {
-            cfg.onMenu();
-            return true;
-          }
-          return true;
-        case 'tabPrev': cfg.onTab?.(-1); return true;
-        case 'tabNext': cfg.onTab?.(1); return true;
-        default: return false;
-      }
-    });
-    return pop;
-  }, [ref]);
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const t = window.setTimeout(() => {
-      const items = navItems(root);
-      const first = root.querySelector<HTMLElement>('[data-autofocus]') ?? items[0];
-      first?.focus({ preventScroll: true });
-    }, 0);
-    return () => window.clearTimeout(t);
-  }, [ref, o.focusKey]);
-}
-
-/* ------------------------------------------------------------------ small widgets */
 export function Bar({ value, max, kind, label }: { value: number; max: number; kind: 'hp' | 'ki' | 'rage' | 'xp' | 'boss'; label?: string }) {
-  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+  const frac = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+  const scale = { transform: `scaleX(${frac})` };
+  const low = kind === 'hp' && frac > 0 && frac <= 0.25;
+  const full = kind === 'rage' && frac >= 1;
   return (
-    <div className={cx('bar', `bar-${kind}`)} role="progressbar" aria-valuemin={0} aria-valuemax={Math.round(max)} aria-valuenow={Math.round(value)} aria-label={label ?? kind}>
-      <div className="bar-fill" style={{ width: `${pct}%` }} />
+    <div className={cx('bar', `bar-${kind}`, low && 'is-low', full && 'is-full')} role="progressbar" aria-valuemin={0} aria-valuemax={Math.round(max)} aria-valuenow={Math.round(value)} aria-label={label ?? kind}>
+      <div className="bar-trail" style={scale} />
+      <div className="bar-fill" style={scale} />
       <span className="bar-text">{label ?? `${Math.round(value)}/${Math.round(max)}`}</span>
     </div>
   );
 }
 
-export function Portrait({ actor, name, color, size = 'md' }: { actor: string; name: string; color?: string; size?: 'sm' | 'md' | 'lg' }) {
-  const url = portraitUrl(actor);
-  const [bad, setBad] = useState(false);
-  const col = color ?? '#6b7bb5';
+export function Portrait({ actor, name, color = 'var(--line)', size = 'md', monogram, className }: {
+  actor: string; name: string; color?: string; size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'; monogram?: string; className?: string;
+}) {
+  const url = monogram ? null : portraitUrl(actor);
+  const [failed, setFailed] = useState<string | null>(null);
   return (
-    <div className={cx('portrait', `portrait-${size}`)} style={{ borderColor: col }} aria-hidden={!url}>
-      {url && !bad ? (
-        <img src={url} alt={name} draggable={false} onError={() => setBad(true)} />
+    <div className={cx('portrait', `portrait-${size}`, className)} style={{ '--accent': color }} aria-hidden="true">
+      {url && failed !== url ? (
+        <img src={url} alt="" draggable={false} onError={() => setFailed(url)} />
       ) : (
-        <span className="portrait-fallback" style={{ background: col }} title="Provisional portrait">{(name || '?').trim()[0]?.toUpperCase()}</span>
+        <span className="portrait-monogram">{monogram ?? (name || '?').trim()[0]?.toUpperCase()}</span>
       )}
     </div>
   );
-}
-
-export function SpeakerPortrait({ who, size }: { who: string; size?: 'sm' | 'md' | 'lg' }) {
-  const s = speakerOf(who);
-  return <Portrait actor={s.actor} name={s.name} color={s.color} size={size} />;
 }
 
 const GLYPH_PATHS: Record<GlyphKey, ReactNode> = {
@@ -161,11 +79,6 @@ export function RefIcon({ r, alt, size = 'md' }: { r: IconRef; alt: string; size
   );
 }
 
-/** legacy helper: image URL with glyph fallback by alt initial */
-export function Icon({ src, alt, size = 'md', glyph = 'circle' }: { src: string | null; alt: string; size?: 'xs' | 'sm' | 'md' | 'lg'; glyph?: GlyphKey }) {
-  return <RefIcon r={{ url: src, glyph }} alt={alt} size={size} />;
-}
-
 export function Panel({ title, children, className, right }: { title?: string; children: ReactNode; className?: string; right?: ReactNode }) {
   return (
     <section className={cx('panel', className)}>
@@ -180,25 +93,52 @@ export function Panel({ title, children, className, right }: { title?: string; c
   );
 }
 
-export function Btn({ children, onClick, disabled, reason, primary, small, pressed, className, autofocus, title }: {
-  children: ReactNode; onClick?: () => void; disabled?: boolean; reason?: string; primary?: boolean; small?: boolean; pressed?: boolean; className?: string; autofocus?: boolean; title?: string;
+export function Btn({ children, onClick, disabled, reason, primary, danger, small, pressed, className, autofocus, title }: {
+  children: ReactNode; onClick?: () => void; disabled?: boolean; reason?: string; primary?: boolean; danger?: boolean; small?: boolean; pressed?: boolean; className?: string; autofocus?: boolean; title?: string;
 }) {
   return (
     <button
       type="button"
-      className={cx('btn', primary && 'btn-primary', small && 'btn-small', disabled && 'is-disabled', className)}
+      className={cx('btn', primary && 'btn-primary', danger && 'btn-danger', small && 'btn-small', disabled && 'is-disabled', className)}
       data-nav=""
       data-autofocus={autofocus ? '' : undefined}
       aria-disabled={disabled || undefined}
       aria-pressed={pressed}
       title={disabled && reason ? reason : title}
-      onClick={() => {
-        if (disabled) return;
-        onClick?.();
-      }}
+      onClick={disabled ? undefined : onClick}
     >
       {children}
     </button>
+  );
+}
+
+/** One-of-many switch. */
+export function Segmented<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="seg" role="group" aria-label={label}>
+      {options.map((o) => <Btn key={String(o.v)} small pressed={o.v === value} onClick={() => onChange(o.v)}>{o.label}</Btn>)}
+    </div>
+  );
+}
+
+export function Key({ children }: { children: ReactNode }) {
+  return <kbd className="key">{children}</kbd>;
+}
+
+/** Shared overlay shell: dimmed backdrop, titled panel, close button, keyboard and gamepad navigation. */
+export function Shell({ title, onClose, children, wide, closeLabel = 'Back' }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; closeLabel?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useNav(ref, { onBack: onClose, onMenu: onClose });
+  return (
+    <div className="overlay">
+      <div className={cx('shell', wide && 'shell-wide')} ref={ref} role="dialog" aria-modal="true" aria-label={title}>
+        <header className="shell-head">
+          <h1>{title}</h1>
+          <Btn small onClick={onClose}>{closeLabel} <Key>X</Key></Btn>
+        </header>
+        <div className="shell-body">{children}</div>
+      </div>
+    </div>
   );
 }
 

@@ -1,0 +1,11 @@
+/* A panel with two corners sliced off, drawn as an edge layer under a surface layer so focus rings are never clipped. */
+.shell, .modal, .panel, .dialogue-body, .choice, .command-menu, .guard-cue, .ally-panel, .enemy-plate,
+.hud-hero, .hud-objective, .minimap-card, .hero-card, .party-card, .quest, .slot, .continue-card, .toast, .prompt {
+  position: relative;
+  isolation: isolate;
+  --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+  &::before, &::after { content: ""; position: absolute; clip-path: var(--shape); pointer-events: none; }
+  &::before { inset: 0; z-index: -2; background: var(--edge, var(--line)); }
+  &::after { inset: var(--edge-w); z-index: -1; background: var(--surface, var(--surface-panel)); }
+}

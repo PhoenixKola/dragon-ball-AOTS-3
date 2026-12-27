@@ -1,5 +1,5 @@
 import type { MapDef } from '../../types/script';
-import { MB, T, chest, cond, exit, foe, npc, point, say, set, zone } from './builder';
+import { MB, chest, cond, exit, foe, npc, point, say, zone } from './builder';
 
 /* ========================================================================== landing_future (prologue) */
 function landing(): MapDef {
@@ -15,8 +15,8 @@ function landing(): MapDef {
   m.e(
     zone('intro', 3, 19, 6, 5, { script: [{ t: 'once', id: 'opening', steps: [{ t: 'cutscene', id: 'opening' }] }] }),
     point('sign', 'sign_controls', 6, 19, { text: 'Move: WASD / arrows. Interact: E / Enter / Space. Menu: Tab. Troopers ahead — walk into them (or press E) to fight. Big, charged, and multi-hit attacks show a Guard timing ring; routine hits are braced automatically.' }),
-    npc('wit1', 'Witness', 'civilian', 9, 21, [say('civilian', 'I saw the sky split open — and then a boy with a sword stepped out. Whoever he is, he\'s the only thing between us and those soldiers.')]),
-    npc('wit2', 'Survivor', 'civilian', 14, 9, [say('civilian', 'Frieza\'s men have been on the plateau all morning. They took everything. Be careful — they have a ship further east.')], { facing: 'left' }),
+    npc('wit1', 'Witness', 'civilian', 9, 21, [say('civilian', 'You came out of thin air! In a machine shaped like an egg! Are you with them, or are you with us? Please say us.')]),
+    npc('wit2', 'Survivor', 'civilian', 14, 9, [say('civilian', 'I came up here to photograph wildflowers. Then that ship came down. It\'s past the ridge, to the east. Don\'t go near it.')], { facing: 'left' }),
     chest('ch_land1', 8, 10, { item: 'senzu_small', n: 2 }),
     chest('ch_land2', 31, 19, { item: 'ki_capsule', n: 2 }),
     foe('foe_p01', 'Landing Troopers', 'landing-security', 21, 12, { story: 'P01', aggro: 70, patrol: { dx: 20, dy: 0 } }),
@@ -47,18 +47,18 @@ function capsule(): MapDef {
     // Bulma — also the R02 exam trigger and medicine quest giver
     npc('bulma', 'Bulma', 'bulma', 20, 13, [
       cond('beat==R02', [], [
-        cond('flag:postgame_unlocked', [say('bulma', 'Welcome home, hero. The simulation room is open if you want to keep training — it does not change anything that really happened.')], [
+        cond('flag:postgame_unlocked', [say('bulma', 'Welcome home. I\'ve turned the lab into a simulation room, if you miss being hit. None of it is real, so you can stop making that face.')], [
           cond('quest:medicine_route=none', [
-            say('bulma', 'Hold on a moment. Goku\'s treatment team is short on sterile medicine. If you find three vials in the field depots, bring them back and I\'ll make it worth your while.'),
+            say('bulma', 'I\'m copying that heart medicine, in case anyone else ever needs it. I\'m three vials of sterile base short. If you see any in the field depots, grab them for me?'),
             { t: 'quest', id: 'medicine_route', op: 'start' },
           ], [
             cond('quest:medicine_route=active', [
               cond('item:lab_medicine>=3', [
-                say('bulma', 'Three vials — perfect! The team can make a full batch now.'),
+                say('bulma', 'That\'s all three! Now nobody has to cross twenty years to bring us a bottle of medicine. Here, you\'ve earned these.'),
                 { t: 'quest', id: 'medicine_route', op: 'progress', key: 'deliver' },
                 { t: 'quest', id: 'medicine_route', op: 'complete' },
-              ], [say('bulma', 'Still looking for the vials? I need three. Check the Rocky Outskirts, South City and the lab.')]),
-            ], [say('bulma', 'The Androids and that thing in Ginger Town... I\'ll keep the lab running. Try to stay in one piece, all of you.')]),
+              ], [say('bulma', 'I need three vials. Try the Rocky Outskirts, South City and Gero\'s lab.')]),
+            ], [say('bulma', 'I\'ve got coffee, a soldering iron, and a baby who will not nap. Go and save the world. I\'ll be here when you need something built.')]),
           ]),
         ]),
       ]),
@@ -66,48 +66,58 @@ function capsule(): MapDef {
     npc('researcher', 'Dr. Brief\'s Researcher', 'researcher', 27, 17, [
       cond('quest:gero_records=none', [
         cond('flag:gero_fled', [
-          say('researcher', 'Dr. Gero\'s drones keep one recording per terminal. If you can recover three recordings from his lab, I can finally trace how they were built.'),
+          say('researcher', 'Gero kept voice logs. If you can find three of his recordings, I think I can work out how the energy drain works, and how to block it.'),
           { t: 'quest', id: 'gero_records', op: 'start' },
-        ], [say('researcher', 'We\'ve been analysing the probe wreckage. Someone designed these things to learn.')]),
+        ], [say('researcher', 'I took one of those probes apart. Every photograph on it is of the same man, going back twenty years.')]),
       ], [
         cond('quest:gero_records=active', [
           cond('item:gero_record>=3', [
-            say('researcher', 'All three! This explains the drain mechanism. Here — a charm built from that research.'),
+            say('researcher', 'All three! I listened to them twice, and I wish I hadn\'t. But the drain makes sense now. This charm should block most of it.'),
             { t: 'quest', id: 'gero_records', op: 'progress', key: 'deliver' },
             { t: 'quest', id: 'gero_records', op: 'complete' },
-          ], [say('researcher', 'Three recordings from the mountain lab, please. They\'re on terminals.')]),
-        ], [say('researcher', 'The data is fascinating — and frightening.')]),
+          ], [say('researcher', 'I need three recordings. One is outside the mountain lab, and the others are on terminals inside.')]),
+        ], [say('researcher', 'All that genius, and he spent it on a grudge. I went home and called my brother.')]),
       ]),
     ]),
     npc('q_bulma_parts', 'Capsule Engineer', 'researcher', 10, 19, [
       cond('quest:capsule_research=none', [
         cond('done:T01', [
-          say('researcher', 'We\'re short on chamber apparatus parts. Three research components — one in South City, one at the Lookout, one inside the chamber. Bring them here.'),
+          say('researcher', 'Bulma wants to monitor the chamber from outside, and I\'m missing three components. One is in South City, one is at the Lookout, and one is in the chamber itself.'),
           { t: 'quest', id: 'capsule_research', op: 'start' },
-        ], [say('researcher', 'Bulma\'s redesigning the chamber console. Come back when you\'ve trained a little.')]),
+        ], [say('researcher', 'Bulma has a new idea. That usually means I don\'t sleep. Come back once somebody has been inside that chamber.')]),
       ], [
         cond('quest:capsule_research=active', [
           cond('item:research_part>=3', [
-            say('researcher', 'That\'s everything. The console will run twice as long now!'),
+            say('researcher', 'That\'s everything. Now we\'ll know if anyone in there forgets to eat. Two of you did, by the way.'),
             { t: 'quest', id: 'capsule_research', op: 'progress', key: 'deliver' },
             { t: 'quest', id: 'capsule_research', op: 'complete' },
-          ], [say('researcher', 'Three components, please.')]),
-        ], [say('researcher', 'Everything is humming nicely, thanks to you.')]),
+          ], [say('researcher', 'Three components: South City, the Lookout, and the chamber.')]),
+        ], [say('researcher', 'The console is humming. It hums in B flat. Bulma says that\'s normal.')]),
       ]),
     ]),
     npc('chichi', 'Chi-Chi', 'chi-chi', 29, 20, [
-      cond('beat>=G01', [say('chichi', 'He\'s fighting for all of us. Gohan... please come home safe.')], [
-        cond('beat>=R01', [say('chichi', 'Goku and Gohan came back from that room with a year\'s worth of training and a day\'s worth of sleep. Eat something!')], [
-          say('chichi', 'Is Gohan studying enough? He keeps running off to fight! If anything happens to him, I\'ll never forgive any of you.'),
+      cond('flag:cell_final_defeated', [say('chichi', 'I still set three places at the table. Gohan says we should keep doing it. So we do.')], [
+        cond('beat>=G01', [say('chichi', 'I packed enough lunch for three. They had better all come back and eat it.')], [
+          cond('done:R01', [say('chichi', 'He went in there a little boy, and he came out taller than my shoulder. I missed a whole year in one day.')], [
+            cond('done:H03', [say('chichi', 'He gets out of bed, he says hello, and he VANISHES. All these years married, and I have never once seen that man use a door.')], [
+              cond('flag:goku_sick', [say('chichi', 'His fever is still high. He keeps mumbling about food. I\'m taking that as a good sign.')], [
+                say('chichi', 'Has Gohan done his reading today? Androids or no Androids, those equations will not solve themselves.'),
+              ]),
+            ]),
+          ]),
         ]),
       ]),
     ]),
     npc('yamcha', 'Yamcha', 'yamcha', 13, 21, [
-      cond('flag:goku_sick', [say('yamcha', 'Goku\'s resting, and the medicine works, but it\'ll take time. Android 19 was just the beginning, you know.')], [say('yamcha', 'Training? Sure. Somebody has to keep the baseball team in shape!')]),
+      cond('flag:cell_final_defeated', [say('yamcha', 'He used to fall asleep during my stories. I\'d give a lot to bore him again.')], [
+        cond('done:H03', [say('yamcha', 'I sat with him for days. I went to make one sandwich, and when I came back he\'d teleported out to save Piccolo.')], [
+          cond('flag:goku_sick', [say('yamcha', 'He\'s asleep. The medicine is working, it\'s just slow. I\'ll sit with him. It\'s the one job here I\'m sure I can do.')], [say('yamcha', 'I trained for three years too, you know. I\'m just realistic about it.')]),
+        ]),
+      ]),
     ], { facing: 'right' }),
     npc('sim_bulma', 'Simulation Console', 'bulma', 31, 13, [
       cond('flag:postgame_unlocked', [
-        say('bulma', 'These simulations replay the Cell Games from recorded data. Nothing here is canon — fallen fighters can join in. Pick a scenario.'),
+        say('bulma', 'SIMULATION READY. All opponents are rebuilt from battle data. All fighters are available, including the ones we miss. Please choose a scenario.'),
         {
           t: 'ask', prompt: 'Choose a simulation.', choices: [
             { label: 'Cell Junior Swarm (easy)', steps: [{ t: 'battle', stage: 'SIM_JUNIORS' }] },
@@ -147,31 +157,31 @@ function southCity(): MapDef {
     npc('q_shelter_keeper', 'Shelter Keeper', 'civilian', 5, 15, [
       cond('quest:android_evacuations=none', [
         cond('done:A01', [
-          say('civilian', 'People are trapped behind the rubble at the back alleys — probes are pinning them down. If you can clear the probes and lead them out, I\'ll have supplies waiting.'),
+          say('civilian', 'I\'ve got forty people in this shelter, and I can still hear two more calling from outside. The probes won\'t let them move. Can you reach them?'),
           { t: 'quest', id: 'android_evacuations', op: 'start' },
-        ], [say('civilian', 'Stay clear of the plaza — something has been watching from the sky.')]),
+        ], [say('civilian', 'Keep away from the plaza. Something up there keeps taking our picture.')]),
       ], [
         cond('quest:android_evacuations=active', [
           cond('flag:evac1_rescued && flag:evac2_rescued', [
-            say('civilian', 'You got them out! Everyone is accounted for. Thank you!'),
+            say('civilian', 'Forty-one, forty-two. That\'s everybody. That\'s everybody! Take these supplies, please. You\'ll need them more than we do.'),
             { t: 'quest', id: 'android_evacuations', op: 'progress', key: 'report' },
             { t: 'quest', id: 'android_evacuations', op: 'complete' },
-          ], [say('civilian', 'Two groups are still pinned down — the east alley and the south garage.')]),
-        ], [say('civilian', 'The shelter is full but safe. Thanks to you.')]),
+          ], [say('civilian', 'I can still hear them. One is in the east alley, and one is by the south garage.')]),
+        ], [say('civilian', 'Someone started a card game down here. That\'s how I know we\'re going to be fine.')]),
       ]),
     ], { facing: 'right' }),
     // two rescue sites
     foe('qf_evac1', 'Pinning Probes', 'recon-probe', 40, 16, { fight: 'Q_EVAC1', aggro: 60, when: 'quest:android_evacuations=active && !opened:defeated:qf_evac1' }),
     npc('q_civ1', 'Trapped Civilian', 'civilian', 43, 16, [
       { t: 'quest', id: 'android_evacuations', op: 'progress', key: 'rescued' },
-      say('civilian', 'Thank you! I\'ll run to the shelter before they come back!'),
+      say('civilian', 'I\'ve been lying under that car for an hour! Which way is the shelter? Never mind, I\'m already running!'),
       { t: 'set', flag: 'evac1_rescued' },
       { t: 'hide', entity: 'q_civ1' },
     ], { when: 'quest:android_evacuations=active && opened:defeated:qf_evac1 && !flag:evac1_rescued' }),
     foe('qf_evac2', 'Pinning Drone', 'drain-drone', 12, 24, { fight: 'Q_EVAC2', aggro: 60, when: 'quest:android_evacuations=active && !opened:defeated:qf_evac2' }),
     npc('q_civ2', 'Trapped Civilian', 'civilian', 14, 24, [
       { t: 'quest', id: 'android_evacuations', op: 'progress', key: 'rescued' },
-      say('civilian', 'You came back for us! Please, tell everyone else we\'re alright.'),
+      say('civilian', 'I thought nobody could hear me. Thank you for listening.'),
       { t: 'set', flag: 'evac2_rescued' },
       { t: 'hide', entity: 'q_civ2' },
     ], { when: 'quest:android_evacuations=active && opened:defeated:qf_evac2 && !flag:evac2_rescued' }),
@@ -179,12 +189,10 @@ function southCity(): MapDef {
     chest('ch_sc_research', 37, 24, { item: 'research_part', n: 1, when: 'done:T01' }),
     chest('ch_sc1', 2, 24, { item: 'senzu_small', n: 2 }),
     npc('sc_civilian', 'Shopkeeper', 'civilian', 34, 18, [
-      cond('beat>=C01', [say('civilian', 'Half the town has left for the shelter. If you\'re heading toward Ginger Town, take care.')], [say('civilian', 'Robots over the city! Did Bulma\'s company do this?')]),
+      cond('beat>=C01', [say('civilian', 'My sister lives in Ginger Town. She always picks up on the second ring. She always does.')], [say('civilian', 'Are those Capsule Corp robots? No? Then why is one of them looking at me?')]),
     ]),
   );
   return m.build({ spawn: { x: 3, y: 15 }, music: 'city', encounters: 'south_city', encounterRate: 0.011 });
 }
 
 export const MAPS_A: MapDef[] = [landing(), capsule(), southCity()];
-void set;
-void T;

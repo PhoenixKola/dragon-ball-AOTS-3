@@ -1,24 +1,27 @@
 import { BEATS, BEAT_INDEX, type Beat } from '../data/story';
 import { ITEMS } from '../data/items';
 import { ALL_SIDE } from '../data/sidefights';
-import { STAGE_BY_ID } from '../data/stages';
+import { CHAPTERS, STAGE_BY_ID } from '../data/stages';
+import type { MusicKey, SfxKey } from '../engine/audio/types';
 import type { StageDef } from '../types';
-import type { Step } from '../types/script';
+import type { Mood, Step } from '../types/script';
 import { evalCond } from './cond';
 import type { GameState } from './gameState';
 import { addItem, grantXp, joinHero, leaveHero, restParty, type RewardSummary } from './progression';
-import { completeQuest, progressQuest, refreshQuests, startQuest } from './questRuntime';
+import { completeQuest, progressQuest, questsClosingBefore, refreshQuests, startQuest } from './questRuntime';
 import { availableHeroes } from './gameState';
 
 /** The UI (or a headless bot) implements this; the runtime never touches Phaser/React directly. */
 export interface ScriptHost {
-  say(who: string, text: string, mood?: string): Promise<void>;
+  say(who: string, text: string, mood?: Mood): Promise<void>;
   card(text: string, sub?: string): Promise<void>;
   cutscene(id: string): Promise<void>;
   ask(prompt: string, choices: string[]): Promise<number>;
   warp(map: string, x: number, y: number, facing?: 'up' | 'down' | 'left' | 'right'): Promise<void>;
-  music(key: string): void;
-  sfx(key: string): void;
+  music(key: MusicKey): void;
+  sfx(key: SfxKey): void;
+  /** roll the ending credits; resolves when the player closes them */
+  credits(): Promise<void>;
   toast(text: string): void;
   /** run a fight; resolve with the committed summary. `retry` loops are the host's business. */
   battle(stage: StageDef, kind: 'story' | 'side'): Promise<RewardSummary>;
@@ -60,7 +63,7 @@ async function runStep(s: GameState, st: Step, host: ScriptHost, depth: number):
       host.toast(`+${st.n} XP`);
       return;
     }
-    case 'join': joinHero(s, st.hero); host.toast(`${st.hero[0].toUpperCase()}${st.hero.slice(1)} joined the party`); return;
+    case 'join': joinHero(s, st.hero, st.inFor); host.toast(`${st.hero[0].toUpperCase()}${st.hero.slice(1)} joined the party`); return;
     case 'leave': leaveHero(s, st.hero); return;
     case 'warp': await host.warp(st.map, st.x, st.y, st.facing); return;
     case 'cutscene': await host.cutscene(st.id); return;
@@ -101,6 +104,14 @@ async function runStep(s: GameState, st: Step, host: ScriptHost, depth: number):
     case 'learn': host.toast(st.note); return;
     case 'hide': s.opened.push(`hidden:${st.entity}`); host.hideEntity(st.entity); return;
     case 'sfx': host.sfx(st.key); return;
+    case 'credits': await host.credits(); return;
+    case 'loose_ends': {
+      const open = questsClosingBefore(s, st.before).map((q) => q.name);
+      await host.say(st.who, open.length
+        ? `If you go in now, you leave these behind: ${open.join(', ')}. Your Journal has the details.`
+        : 'As far as I can tell, nothing. You have looked after everyone who asked.');
+      return;
+    }
     case 'autosave': host.autosave(); return;
   }
 }
@@ -141,5 +152,10 @@ export async function playBeat(s: GameState, beatId: string, host: ScriptHost): 
   // commit BEFORE the post-script so a reload during a cutscene cannot replay the fight or its rewards
   if (!completeBeat(s, beatId)) return false;
   await runScript(s, b.post, host);
+  const next = BEATS[i + 1];
+  if (next && next.chapter !== b.chapter) {
+    const [label, title] = CHAPTERS[next.chapter].split(' — ');
+    await host.card(title, label);
+  }
   return true;
 }

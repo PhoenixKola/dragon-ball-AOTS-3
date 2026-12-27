@@ -163,7 +163,7 @@ Entities: exit ×1, save ×1, heal ×1, travel ×1, npc ×3, chest ×2
 - travel `travel_lk`
 - npc `npc_kami` (when beat==E_KAMI) — story E_KAMI
 - npc `lk_popo` (when !beat==E_KAMI)
-- npc `q_dende`
+- npc `q_dende` (when done:C02)
 - chest `ch_lk_research` (when done:T01)
 - chest `ch_lk1`
 
@@ -229,7 +229,7 @@ Entities: exit ×1, foe ×7, npc ×2, save ×1, heal ×1
 | android_evacuations | after A01, closes after A06 | q_shelter_keeper @ south_city | Rescue stranded civilians (2); Report back to the shelter keeper (1) | Supply Packs and Zeni |
 | medicine_route | after A01, closes after C01 | bulma @ capsule_corp | Collect Lab Medicine (3); Deliver to Bulma (1) | Ki Capsules and a Focus Band |
 | gero_records | after A05, closes after R01 | researcher @ capsule_corp | Recover Gero recordings (3); Hand them to the researcher (1) | 300 XP and an Anti-Drain Charm |
-| ginger_survivors | after C01, closes after H01 | q_cellar_voice @ gingertown | Drive off the guardian and free the survivor (1); Bring the survivor to the evacuation truck (1) | A Senzu Bean and a Revive Seed |
+| ginger_survivors | after C01, closes after H01 | q_cellar_voice @ gingertown | Drive off the guardian and free the survivor (1); Bring the survivor to the evacuation shuttle (1) | A Senzu Bean and a Revive Seed |
 | piccolo_training | after C02, closes after T04 | q_dende @ lookout | Win the Lookout protect trial (1) | 400 XP and a Guard Charm |
 | island_signal | after H01, closes after T01 | q_relay_tech @ android_island | Disable tracker relays (3); Tell the technician (1) | A Speed Charm and 200 Zeni |
 | capsule_research | after T01, closes after G01 | q_bulma_parts @ capsule_corp | Recover Research Components (3); Deliver to Bulma (1) | 500 Zeni and a Rage Charm |

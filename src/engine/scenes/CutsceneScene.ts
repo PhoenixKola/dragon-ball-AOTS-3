@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import type { CutStep, CutsceneDef } from '../../types/script';
+import type { CutStep, CutsceneDef, Mood } from '../../types/script';
 import { actorKey, getActor, getVfx, getWorld, needsFlip } from '../assets';
 import { audio } from '../audio';
 import { shouldAnimateVfxFrames } from '../combat/presentation';
@@ -10,10 +10,9 @@ const W = 1280;
 const H = 720;
 
 export interface CutsceneHost {
-  say(who: string, text: string): Promise<void>;
+  say(who: string, text: string, mood?: Mood): Promise<void>;
   card(text: string, sub?: string): Promise<void>;
   caption(text: string | null): void;
-  music(key: string): void;
   reducedMotion(): boolean;
   skip(): boolean;
 }
@@ -61,6 +60,11 @@ export class CutsceneScene extends Phaser.Scene {
     this.clock.tick(dt);
   }
 
+  /** release every pending wait so a skipped scene does not sit on its current beat */
+  skipNow() {
+    this.clock.flush();
+  }
+
   private wait(ms: number) {
     return this.host.skip() ? Promise.resolve() : this.clock.wait(ms);
   }
@@ -97,7 +101,7 @@ export class CutsceneScene extends Phaser.Scene {
       bars.forEach((bar) => bar.setScale(1, 0));
       this.tweens.add({ targets: bars, scaleY: 1, duration: 320, ease: 'Sine.easeOut' });
     }
-    audio.playMusic(def.music as never);
+    audio.playMusic(def.music);
     await this.setBackdrop(def.backdrop);
     await loadImages(this, def.steps.filter((step): step is Extract<CutStep, { t: 'keyframe' }> => step.t === 'keyframe').map((step) => ({ key: `cinematic:${step.path}`, path: step.path })));
     this.fade = this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 1).setDepth(5000);
@@ -215,7 +219,10 @@ export class CutsceneScene extends Phaser.Scene {
         this.pose(a, 'idle');
         return;
       }
-      case 'say': await this.host.say(st.portrait ?? st.who, st.text); return;
+      case 'say':
+        this.host.caption(null);
+        await this.host.say(st.who, st.text, st.mood);
+        return;
       case 'vfx': {
         await ensureVfx(this, [st.vfx]);
         if (fast) return;
@@ -233,9 +240,12 @@ export class CutsceneScene extends Phaser.Scene {
         await new Promise<void>((res) => this.tweens.add({ targets: this.fade, alpha: st.to === 'black' ? 1 : 0, duration: fast ? 1 : st.ms ?? 500, onComplete: () => res() }));
         return;
       case 'wait': await this.wait(st.ms); return;
-      case 'sfx': audio.sfx(st.key as never); return;
-      case 'music': audio.playMusic(st.key as never); return;
-      case 'card': await this.host.card(st.text, st.sub); return;
+      case 'sfx': audio.sfx(st.key); return;
+      case 'music': audio.playMusic(st.key); return;
+      case 'card':
+        this.host.caption(null);
+        await this.host.card(st.text, st.sub);
+        return;
       case 'backdrop': await this.setBackdrop(st.map); return;
       case 'camera': {
         const cam = this.cameras.main;
@@ -270,7 +280,11 @@ export class CutsceneScene extends Phaser.Scene {
         img.destroy();
         return;
       }
-      case 'caption': this.host.caption(st.text); if (!fast) await this.wait(Math.min(2600, 700 + st.text.length * 28)); return;
+      case 'caption':
+        if (fast) return;
+        this.host.caption(st.text);
+        await this.wait(Math.min(5200, 900 + st.text.length * 34));
+        return;
     }
   }
 

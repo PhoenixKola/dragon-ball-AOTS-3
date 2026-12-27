@@ -4,6 +4,8 @@ import { actorKey, getActor, getVfx, getWorld, needsFlip, registry } from '../as
 import type { BattleStage, Clock } from '../combat/director';
 import type { BattleEvent, ClipId, FormId, GuardGrade, PendingHit, StatusKind } from '../../types';
 import { audio } from '../audio';
+import type { SfxKey } from '../audio/types';
+import { ENEMIES } from '../../data/enemies';
 import { resolveSkillPresentationClip, shouldAnimateVfxFrames } from '../combat/presentation';
 import { ensureActor, ensureMap, ensureVfx } from './loader';
 import { HEROES } from '../../data/heroes';
@@ -142,11 +144,12 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     const allies = fighters.filter((f) => f.team === 'ally' && !f.isProtectee);
     const enemies = fighters.filter((f) => f.team === 'enemy');
     const prot = fighters.filter((f) => f.isProtectee);
-    allies.forEach((f, i) => this.addSlot(f, 200 + i * 120, 590 - i * 38 + (allies.length === 1 ? -40 : 0)));
-    prot.forEach((f, i) => this.addSlot(f, 90 + i * 60, 640));
+    // everyone stands right of the party panels, which reach x = 250
+    allies.forEach((f, i) => this.addSlot(f, 335 + i * 98, allies.length === 1 ? 560 : 616 - i * 55));
+    prot.forEach((f, i) => this.addSlot(f, 292 + i * 60, 474));
     const n = enemies.length;
     enemies.forEach((f, i) => {
-      const x = n === 1 ? 760 : 700 + (i % 3) * 120 + (i >= 3 ? 50 : 0);
+      const x = n === 1 ? 760 : 690 + (i % 3) * 100 + (i >= 3 ? 50 : 0);
       const y = n === 1 ? 560 : 545 + ((i % 3) - 1) * 42 + (i >= 3 ? 40 : 0);
       this.addSlot(f, x, y);
     });
@@ -156,7 +159,7 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     await Promise.all([...new Set(fighters.map((f) => f.actor))].map((a) => ensureActor(this, a, 'battle')));
     const n = fighters.length;
     fighters.forEach((f, i) => {
-      const x = n === 1 ? 760 : 700 + (i % 3) * 120 + (i >= 3 ? 50 : 0);
+      const x = n === 1 ? 760 : 690 + (i % 3) * 100 + (i >= 3 ? 50 : 0);
       const y = n === 1 ? 560 : 545 + ((i % 3) - 1) * 42 + (i >= 3 ? 40 : 0);
       this.addSlot(f, x, y);
     });
@@ -201,7 +204,9 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     } else {
       this.bg.push(this.add.rectangle(W / 2, (horizon + H) / 2, W, H - horizon, 0x3b4a3a).setDepth(0));
     }
-    const shade = this.add.rectangle(W / 2, horizon + 4, W, 10, 0x000000, 0.35).setDepth(1);
+    const shade = this.add.graphics().setDepth(1);
+    shade.fillGradientStyle(0x05070e, 0x05070e, 0x05070e, 0x05070e, 0, 0, 0.42, 0.42).fillRect(0, horizon - 34, W, 34);
+    shade.fillGradientStyle(0x05070e, 0x05070e, 0x05070e, 0x05070e, 0.42, 0.42, 0, 0).fillRect(0, horizon, W, 120);
     this.bg.push(shade);
     this.dim = w?.mapId === 'lab_inner';
     if (this.dim) this.bg.push(this.add.rectangle(W / 2, H / 2, W, H, 0x000820, 0.25).setDepth(850));
@@ -263,7 +268,7 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     });
   }
 
-  async clip(uid: string, clip: ClipId, vfx: string, sfx: string, targetUid?: string, element?: 'phys' | 'ki', skillId?: string, targetUids?: string[]): Promise<void> {
+  async clip(uid: string, clip: ClipId, vfx: string, sfx: SfxKey, targetUid?: string, element?: 'phys' | 'ki', skillId?: string, targetUids?: string[]): Promise<void> {
     const s = this.slots.get(uid);
     if (!s) return;
     const skill = skillId ? getSkill(skillId) : undefined;
@@ -273,7 +278,7 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
       : !!targetUid && ['melee', 'sword', 'teleport', 'beam', 'blast', 'barrage', 'disc', 'heavy', 'special'].includes(visualClip)));
     // Damaging techniques carry their authored sound on the authoritative hit
     // event; non-damaging stances/support sound when their cue begins.
-    if (!attackCue) audio.sfx(sfx as never);
+    if (!attackCue) audio.sfx(sfx);
     const att = s.view.team === 'ally' ? 1 : -1;
     const targets = (targetUids ?? (targetUid ? [targetUid] : [])).map((id) => this.slots.get(id)).filter((slot): slot is Slot => !!slot && slot.alive);
     const target = targets[0] ?? this.nearestFoe(s);
@@ -619,7 +624,7 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     else this.playVfx(e.vfx, hitX, hitY, big ? 1.15 : 0.8);
     if (big && e.vfx !== 'father-son') this.playVfx('impact-big', hitX, hitY, 0.7);
     this.floatText(t, String(e.dmg), e.crit ? '#ffd24a' : e.guard === 'perfect' ? '#b8f5ff' : e.guard === 'good' ? '#d6f0ff' : t.view.team === 'ally' ? '#ff9a8a' : '#ffffff', e.crit);
-    if (!e.absorbed) audio.sfx(e.sfx ? e.sfx as never : e.crit ? 'hit-crit' : e.element === 'ki' ? 'hit-energy' : 'hit-melee');
+    if (!e.absorbed) audio.sfx(e.sfx ? e.sfx : e.crit ? 'hit-crit' : e.element === 'ki' ? 'hit-energy' : 'hit-melee');
     if (t.view.team === 'ally' && e.guard === 'none') audio.sfx('hurt');
     if (!this.fast) {
       // impact feel: white flash, short knockback that settles, camera shake scaled by setting, and a brief hit-stop
@@ -672,10 +677,10 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
       if (a.img.scene) this.setPose(a, 'idle');
     }
   }
-  resist(uid: string, kind: StatusKind) {
+  resist(uid: string) {
     const s = this.slots.get(uid);
     if (!s) return;
-    this.floatText(s, `${kind.toUpperCase()} RESISTED`, '#c9e4ff', false, -34);
+    this.floatText(s, 'RESISTED', '#c9e4ff', false, -34);
     this.playVfx('barrier', s.img.x, s.homeY - s.img.displayHeight * 0.52, 0.75);
     audio.sfx('guard-good');
   }
@@ -773,7 +778,7 @@ export class BattleScene extends Phaser.Scene implements BattleStage {
     if (!s) return;
     audio.sfx('boss-in');
     if (actor) {
-      const def = (await import('../../data/enemies')).ENEMIES[actor];
+      const def = ENEMIES[actor];
       if (def) {
         await ensureActor(this, def.actor, 'battle');
         s.view = { ...s.view, actor: def.actor };

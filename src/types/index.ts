@@ -1,3 +1,4 @@
+import type { MusicKey, SfxKey } from '../engine/audio/types';
 // Core shared types for AOTS3 Cell Saga. Everything persisted must be plain serializable data.
 
 export type HeroId = 'goku' | 'gohan' | 'vegeta' | 'piccolo' | 'trunks' | 'krillin' | 'tien';
@@ -94,7 +95,7 @@ export interface SkillDef {
   tags?: string[];
   vfx: string;
   clip: ClipId;
-  sfx: string;
+  sfx: SfxKey;
 }
 
 export interface HeroDef {
@@ -142,7 +143,7 @@ export interface EnemyMove {
   /** only when this predicate string holds: 'hp<0.5' | 'round>2' | 'round%3' | 'alone' | 'ally>1' */
   when?: string;
   cooldown?: number;
-  sfx?: string;
+  sfx?: SfxKey;
   vfx?: string;
 }
 
@@ -204,7 +205,7 @@ export interface StageDef {
   noRewards?: boolean;
   canFlee?: boolean;
   backdrop: string;
-  music: string;
+  music: MusicKey;
   /** forced forms per hero for this battle */
   forms?: Partial<Record<HeroId, FormId>>;
   /** hero fighters start with these Ki/hp fractions rather than hub-recovered values */
@@ -309,7 +310,7 @@ export type BattleEvent =
   | { t: 'log'; text: string }
   | { t: 'announce'; uid: string; text: string }
   | { t: 'telegraph'; uid: string; text: string; targetUid?: string }
-  | { t: 'hit'; attacker: string; target: string; dmg: number; crit: boolean; hitIndex: number; hits: number; element: Element; guard: GuardGrade; vfx: string; sfx?: string; skillId?: string; miss?: boolean; absorbed?: boolean; countered?: boolean }
+  | { t: 'hit'; attacker: string; target: string; dmg: number; crit: boolean; hitIndex: number; hits: number; element: Element; guard: GuardGrade; vfx: string; sfx?: SfxKey; skillId?: string; miss?: boolean; absorbed?: boolean; countered?: boolean }
   | { t: 'miss'; attacker: string; target: string; reason: string; hitIndex: number; hits: number; element: Element; vfx: string }
   | { t: 'resist'; uid: string; kind: StatusKind }
   | { t: 'heal'; uid: string; amount: number }
@@ -323,7 +324,7 @@ export type BattleEvent =
   | { t: 'turn'; uid: string }
   | { t: 'round'; round: number }
   | { t: 'wave'; uids: string[] }
-  | { t: 'clip'; uid: string; clip: ClipId; vfx: string; sfx: string; skillId?: string; targetUid?: string; targetUids?: string[]; element?: Element }
+  | { t: 'clip'; uid: string; clip: ClipId; vfx: string; sfx: SfxKey; skillId?: string; targetUid?: string; targetUids?: string[]; element?: Element }
   | { t: 'snap'; uid: string; hp: number; maxHp: number; ki: number; maxKi: number; rage: number; alive: boolean; form: FormId; actor: string; name: string; sparking: number; charging: boolean }
   | { t: 'end'; outcome: 'victory' | 'defeat' | 'fled'; reason: string };
 

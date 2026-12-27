@@ -1,7 +1,6 @@
 // Real-app dialogue interaction test: mouse-only click-through, keyboard, rapid double click, and skip.
-// Serve a UI build:  npx vite build --outDir dist-ui --emptyOutDir ; node tests/e2e/dialogue-click.mjs
+// Runs against dist; set DIST_DIR to test another build.
 import fs from 'node:fs';
-process.env.DIST_DIR = process.env.DIST_DIR || 'dist-ui';
 const { launch } = await import('./lib.mjs');
 
 const out = [];

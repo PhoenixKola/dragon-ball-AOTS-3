@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CUTSCENES } from '../../src/data/cutscenes';
@@ -16,7 +16,10 @@ const PUBLIC = 'public';
 const png = (p: string) => join(PUBLIC, p);
 
 function pngSize(file: string): [number, number] {
-  const b = readFileSync(file);
+  const b = Buffer.alloc(24);
+  const fd = openSync(file, 'r');
+  readSync(fd, b, 0, 24, 0);
+  closeSync(fd);
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 }
 

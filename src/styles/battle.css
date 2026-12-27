@@ -1,0 +1,77 @@
+/* Side columns, a top strip and a bottom log keep the middle of the stage free for the fighters. */
+.battle-hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; > .command-menu, > .log, > .guard-cue, > .bh-top, > .overlay { pointer-events: auto; } }
+.bh-top { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 0.35em 1em 0.6em 1.2em; background: linear-gradient(rgb(5 7 14 / 0.92), rgb(5 7 14 / 0.55) 65%, transparent); }
+.bh-title { display: flex; align-items: baseline; gap: 0.8em; min-width: 0; b { font: italic 700 1.35em/1.2 var(--font-display); } }
+.bh-kind { color: var(--gold); font-weight: 600; font-size: 0.85em; }
+.bh-obj { color: #d3daee; font-size: 0.9em; }
+.bh-ctrls { display: flex; align-items: center; gap: 0.6em; flex: none; .btn { font-size: 0.82em; } }
+.round { white-space: nowrap; color: var(--mute); b { color: var(--text); } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.2em; &:empty { display: none; } }
+.chip { display: inline-flex; align-items: center; gap: 0.2em; padding: 0 0.35em; border-radius: 0.2em; font: 700 0.72em/1.5 var(--font-display); background: rgb(3 5 12 / 0.75); }
+.chip-good { color: var(--good); }
+.chip-bad { color: var(--bad); }
+.chip-warn { color: var(--warn); }
+
+.enemy-strip { position: absolute; top: 8%; left: 50%; translate: -50% 0; display: flex; justify-content: center; gap: 0.5em; width: max-content; max-width: 76%; }
+.enemy-plate { --cut: 0.45em; --edge: #7d3340; --surface: linear-gradient(170deg, rgb(48 18 32 / 0.92), rgb(12 10 22 / 0.92)); width: max-content; min-width: 11em; padding: 0.3em 0.8em 0.4em; font-size: 0.84em; .bar { height: 1.15em; margin: 0.15em 0; } .bar-text { font-size: 0.75em; } }
+.enemy-plate.boss { --edge: linear-gradient(90deg, #ff5a4c, #7d3340); min-width: 24em; }
+.enemy-plate.protectee { --edge: var(--good); --surface: rgb(10 30 26 / 0.92); }
+.enemy-plate.is-current { --edge: var(--orange); }
+.enemy-plate.is-target { --edge: var(--gold); --edge-w: 3px; }
+.enemy-name { display: flex; justify-content: space-between; align-items: center; gap: 0.8em; white-space: nowrap; }
+.is-down { opacity: 0.45; filter: grayscale(1); }
+
+.turn-order { position: absolute; top: 19.5%; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 0.2em; font-size: 0.9em; }
+.turn-chip { display: flex; align-items: center; gap: 0.4em; border-radius: 0.25em; background: rgb(5 8 18 / 0.75); box-shadow: inset 0 -0.15em 0 #5f7fd0; &.enemy { box-shadow: inset 0 -0.15em 0 #e0524e; } &.current { padding-right: 0.7em; font: italic 700 1em var(--font-display); color: var(--on-gold); background: var(--ki-flame); box-shadow: none; } }
+
+.ally-col { position: absolute; left: 0.8%; bottom: 1.6%; width: 18.8%; display: grid; gap: 0.35em; }
+.ally-panel { --cut: 0.5em; --surface: var(--surface-glass); --edge: color-mix(in srgb, var(--accent) 55%, var(--ink-900)); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.5em; padding: 0.4em 0.7em 0.45em 0.45em; font-size: 0.82em; .portrait { --size: 3.3em; } .bar { height: 1.15em; margin: 0.15em 0; } .bar-text { font-size: 0.75em; } }
+.ally-panel.is-current { --edge: var(--gold); --edge-w: 3px; }
+.ally-panel.is-target { --edge: #ff5a4c; --edge-w: 3px; }
+.ally-head { display: flex; align-items: center; gap: 0.4em; white-space: nowrap; b { font-family: var(--font-display); font-size: 1.1em; } .key { margin-left: auto; } .badge { font-size: 0.68em; } }
+.mini-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15em; }
+
+.log { position: absolute; left: 21%; right: 21%; bottom: 1.6%; height: 4.9em; overflow-y: auto; padding: 0.4em 1.4em; font-size: 0.82em; text-align: center; border-radius: 0.3em; background: rgb(4 6 14 / 0.82); scrollbar-width: none; p { color: #b9c2dc; } .is-latest { color: var(--text); font-weight: 600; } .log-round { color: var(--gold); } }
+
+.command-menu { --edge: linear-gradient(180deg, var(--gold), var(--orange)); --surface: linear-gradient(170deg, rgb(24 34 68 / 0.96), rgb(8 12 26 / 0.96)); position: absolute; right: 0.6%; bottom: 1.6%; width: 19.2%; max-height: 76%; display: flex; flex-direction: column; font-size: 0.92em; }
+.command-menu.inactive { --edge: var(--line-soft); .cmd-title { color: var(--mute); } }
+.cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4em; padding: 0.35em 0.5em 0.25em 1em; font-size: 1.05em; }
+.cmd-title { min-width: 0; font: italic 700 1.15em/1.15 var(--font-display); color: var(--gold); overflow-wrap: anywhere; }
+.cmd-back { flex: none; font-size: 0.8em; }
+.cmd-list { display: grid; gap: 0.12em; min-height: 0; padding: 0.15em 0.4em; overflow-y: auto; scrollbar-width: none; }
+.cmd-row, .target-chip { width: 100%; min-height: 2.35em; padding: 0.15em 0.5em; border-radius: 0.2em; background: rgb(255 255 255 / 0.05); &:hover { background: rgb(255 255 255 / 0.11); } }
+.cmd-row {
+  display: flex; align-items: center; gap: 0.5em;
+  &:focus-visible { color: var(--on-gold); background: var(--ki-flame); .icon { color: var(--on-gold); } .cmd-label small { color: #4d2c00; } .cost-chip { color: var(--gold-soft); background: #2b1700; } }
+  &.primary { box-shadow: inset 0 0 0 2px var(--gold); }
+  &.is-disabled { cursor: not-allowed; color: #7f8bb0; .icon { opacity: 0.4; } .cost-chip { color: #7f8bb0; } &:focus-visible { color: var(--mute); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 2px var(--line); .cmd-label small { color: var(--mute); } .cost-chip { background: rgb(3 5 12 / 0.7); color: #7f8bb0; } } }
+}
+.cmd-label { flex: 1; min-width: 0; font-weight: 600; line-height: 1.12; overflow-wrap: anywhere; small { display: block; font-size: 0.74em; font-weight: 400; } }
+.cost-chip { flex: none; padding: 0.05em 0.45em; border-radius: 0.2em; font: 700 0.78em/1.5 var(--font-display); font-stretch: 85%; color: var(--gold-soft); background: rgb(3 5 12 / 0.7); }
+.target-chip { display: block; .bar { height: 1em; margin: 0.1em 0 0.2em; } .bar-text { font-size: 0.68em; } &.on { background: linear-gradient(90deg, rgb(255 163 40 / 0.4), rgb(255 163 40 / 0.1)); box-shadow: inset 0.2em 0 0 var(--gold); } }
+.tc-name { display: block; font-weight: 600; line-height: 1.2; }
+.target-detail { padding: 0.3em 1em; font-size: 0.8em; }
+.weak-note { color: var(--warn); }
+.cmd-foot { padding: 0.3em 1em 0.55em; font-size: 0.78em; line-height: 1.3; }
+.cmd-info { display: block; min-height: 3.9em; color: var(--mute); }
+
+.banner { position: absolute; top: 27%; left: 0; right: 0; z-index: 13; padding: 0.35em; text-align: center; background: linear-gradient(90deg, transparent, rgb(120 20 10 / 0.85) 30% 70%, transparent); animation: banner-in 0.3s var(--ease-out) both; span { font: italic 700 1.7em/1.2 var(--font-display); text-shadow: 0 0.06em 0 #000; } }
+
+.guard-cue { --edge: #ff5a4c; --edge-w: 3px; --surface: rgb(9 12 26 / 0.95); position: absolute; left: 50%; bottom: 2.4%; translate: -50% 0; z-index: 14; width: 29em; padding: 0.7em 1.2em 0.8em; }
+.guard-cue.now { --edge: var(--warn); }
+.guard-cue.perfect { --edge: var(--good); --surface: rgb(10 40 32 / 0.96); }
+.guard-main { display: flex; align-items: center; gap: 1em; }
+.guard-text { flex: 1; min-width: 0; }
+.guard-title { font: italic 700 1.4em/1.2 var(--font-display); .key { font-size: 0.85em; color: var(--on-gold); background: var(--gold); } }
+.guard-sub { color: var(--mute); font-size: 0.88em; }
+.ring-wrap { position: relative; flex: none; display: grid; place-items: center; width: 5.4em; height: 5.4em; b { font: 700 1.6em var(--font-display); } }
+.ring { position: absolute; width: 2.7em; height: 2.7em; border-radius: 50%; }
+.ring-target { border: 0.22em solid var(--good); background: rgb(123 232 160 / 0.14); }
+.ring-close { border: 0.16em solid var(--gold); }
+.timeline { position: relative; height: 0.9em; margin-top: 0.45em; background: var(--ink-950); > div { position: absolute; inset-block: 0; } }
+.tl-good { background: rgb(255 197 61 / 0.45); }
+.tl-perfect { background: var(--good); }
+.timeline > .tl-marker { inset-block: -0.25em; width: 0.3em; margin-left: -0.15em; background: #fff; box-shadow: 0 0 0 1px #000; }
+.guard-buttons { display: flex; justify-content: center; gap: 0.4em; margin-top: 0.6em; }
+.guard-btn { padding: 0.35em 0.9em; border-radius: 0.2em; font-weight: 600; background: rgb(255 255 255 / 0.08); &.is-target { color: var(--on-gold); background: var(--ki-flame); .key { color: var(--gold-soft); background: #2b1700; } } &:hover { filter: brightness(1.15); } }

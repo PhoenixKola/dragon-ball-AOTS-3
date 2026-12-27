@@ -1,0 +1,29 @@
+.world-hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; > * { pointer-events: auto; } }
+.hud-objective { --surface: var(--surface-glass); --edge: linear-gradient(120deg, var(--gold), var(--line-soft) 40%); position: absolute; top: 2.2%; left: 1.4%; max-width: 27em; padding: 0.65em 1.4em 0.7em 1.1em; h2 { font-size: 1.3em; font-style: italic; color: var(--gold); } p { font-weight: 600; line-height: 1.3; } small { display: block; } }
+.hud-party { position: absolute; left: 1.4%; bottom: 2.2%; display: flex; gap: 0.5em; }
+.hud-hero { --surface: var(--surface-glass); --edge: color-mix(in srgb, var(--accent) 75%, var(--ink-900)); --cut: 0.5em; display: flex; align-items: center; gap: 0.6em; width: 13.5em; padding: 0.4em 0.8em 0.4em 0.5em; p { display: flex; justify-content: space-between; align-items: baseline; } .bar { height: 1em; margin: 0.12em 0; } .bar-text { font-size: 0.7em; } }
+.hud-tools { position: absolute; top: 2.2%; right: 1.4%; width: 15em; display: grid; justify-items: end; gap: 0.5em; .row { gap: 0.5em; } }
+.minimap-card { --surface: var(--surface-glass); --cut: 0.6em; width: 100%; padding: 0.5em 0.7em 0.55em; h2 { padding-bottom: 0.3em; font-size: 0.95em; text-align: right; } }
+.prompt { --cut: 0.5em; --edge: var(--gold); position: absolute; left: 50%; bottom: 15%; translate: -50% 0; padding: 0.4em 1.3em; font-weight: 600; .key { color: var(--on-gold); background: var(--gold); } }
+
+.world-map-diagram { display: block; width: 100%; max-height: 14em; shape-rendering: crispEdges; }
+.minimap-diagram { max-height: 9em; }
+.map-camera { fill: rgb(255 255 255 / 0.07); stroke: rgb(255 255 255 / 0.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-player { shape-rendering: geometricPrecision; path { fill: #fff; stroke: var(--ink-950); stroke-width: 0.1; } }
+.map-player-halo { fill: rgb(140 236 255 / 0.4); }
+.map-goal-halo { fill: rgb(255 197 61 / 0.32); }
+.map-goal { fill: var(--gold); stroke: #362100; stroke-width: 0.08; }
+.map-exit { fill: #48d5e8; }
+.map-chest { fill: #f0a13b; }
+.map-opened { fill: #8a7c5e; }
+.map-foe { fill: #ff6a63; }
+.map-npc { fill: #c3d3ff; }
+.map-service { fill: #6fe3a0; }
+.map-point { fill: #f4f0dd; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 0.2em 1em; padding-top: 0.4em; font-size: 0.8em; color: var(--mute); &.compact { font-size: 0.7em; } span { display: inline-flex; align-items: center; gap: 0.35em; } i { width: 0.7em; height: 0.7em; } }
+.legend-player { background: #fff; clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%); }
+.legend-goal { background: var(--gold); rotate: 45deg; }
+.legend-exit { background: #48d5e8; }
+.legend-point { background: #c3d3ff; border-radius: 50%; }
+.legend-service { background: #6fe3a0; border-radius: 50%; }
+.legend-chest { background: #f0a13b; }

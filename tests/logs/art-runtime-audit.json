@@ -1,21 +1,23 @@
 {
- "framesChecked": 1050,
- "actorsWanted": 48,
+ "framesChecked": 1071,
+ "actorsWanted": 50,
  "actorsMissingArt": [
   "narrator"
  ],
- "vfxIdsUsed": 29,
+ "vfxIdsUsed": 34,
  "vfxWithoutArt": [],
  "itemsWithoutIcon": [],
  "unresolvedProps": [],
- "publicPngs": 1626,
- "publicPngsUnreferencedByRegistry": 56,
+ "publicPngs": 1684,
+ "publicPngsUnreferencedByRegistry": 95,
  "unusedSample": [
   "assets/objects/chest-closed.png",
   "assets/objects/chest-open.png",
+  "assets/objects/flyer.png",
   "assets/objects/heal.png",
   "assets/objects/save.png",
   "assets/objects/shop.png",
+  "assets/objects/sign.png",
   "assets/title/cell_saga_title_screen.png",
   "assets/title/title-small.png",
   "assets/ui/icons/cmd-attack.png",
@@ -38,8 +40,6 @@
   "assets/ui/icons/status-absorbLock.png",
   "assets/ui/icons/status-accUp.png",
   "assets/ui/icons/status-adapted.png",
-  "assets/ui/icons/status-atkDown.png",
-  "assets/ui/icons/status-atkUp.png",
-  "assets/ui/icons/status-barrier.png"
+  "assets/ui/icons/status-atkDown.png"
  ]
 }

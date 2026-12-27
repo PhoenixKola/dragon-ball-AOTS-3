@@ -21,10 +21,10 @@ function rocky(): MapDef {
     point('save', 'save_ro', 7, 20, { label: 'Save Terminal' }),
     point('heal', 'heal_ro', 11, 20, { label: 'Field Camp' }),
     foe('foe_a02', 'Drain Drones', 'drain-drone', 16, 20, { story: 'A02', aggro: 70, patrol: { dx: 0, dy: 26 } }),
-    npc('npc_a19', 'Android 19', 'android-19', 30, 20, [say('a19', 'Kehehe... Son Goku.')], { story: 'A03', when: 'beat==A03', facing: 'left' }),
-    npc('npc_vegeta_a04', 'Vegeta', 'vegeta-base', 20, 20, [say('vegeta', 'Out of my way.')], { story: 'A04', when: 'beat==A04', facing: 'right' }),
+    npc('npc_a19', 'Android 19', 'android-19', 30, 20, [say('a19', 'Kehehe. Target confirmed. Son Goku.')], { story: 'A03', when: 'beat==A03', facing: 'left' }),
+    npc('npc_vegeta_a04', 'Vegeta', 'vegeta-base', 20, 20, [say('vegeta', 'Out of my way. This one is mine.')], { story: 'A04', when: 'beat==A04', facing: 'right' }),
     foe('foe_t02', 'Semi-Perfect Cell', 'cell-semi-perfect', 40, 20, { story: 'T02', aggro: 76 }),
-    foe('foe_t03', 'Perfect Cell', 'cell-perfect', 40, 20, { story: 'T03', aggro: 76 }),
+    foe('foe_t03', 'Cell', 'cell-semi-perfect', 40, 20, { story: 'T03', aggro: 76 }),
     foe('foe_t04', 'Perfect Cell', 'cell-perfect', 40, 20, { story: 'T04', aggro: 76 }),
     point('pickup', 'pk_med_ro', 5, 16, { item: 'lab_medicine', n: 1, label: 'Supply Crate' }),
     chest('ch_ro1', 47, 25, { item: 'senzu_small', n: 2 }),
@@ -53,11 +53,11 @@ function mountainLab(): MapDef {
     point('lever', 'lever_lab', 36, 15, { label: 'Lever', when: 'done:A05', script: [
       cond('flag:lab_door_open', [{ t: 'say', who: 'narrator', text: 'The lever is already thrown. The lab door stands open.' }], [{ t: 'say', who: 'narrator', text: 'You throw the lever. Heavy bolts slide back somewhere in the cliff — the lab door groans open.' }, { t: 'set', flag: 'lab_door_open' }, { t: 'sfx', key: 'door' }]),
     ] }),
-    point('terminal', 'term_ml1', 8, 14, { label: 'Terminal', script: record('rec_ml1', 'Recording 1', 'Dr. Gero\'s log — "The Saiyan boy\'s energy is a nuisance. Android 19 will draw it out; Android 20 — myself — will collect the rest."') }),
+    point('terminal', 'term_ml1', 8, 14, { label: 'Terminal', script: record('rec_ml1', 'Recording 1', 'Dr. Gero\'s log. "Nineteen obeys. It has never had anything else to be. For Twenty I needed a finer mind, so I used my own. It hurt less than I expected."') }),
     point('pickup', 'pk_med_ml', 28, 22, { item: 'lab_medicine', n: 1, label: 'Medicine Cabinet' }),
     chest('ch_ml1', 5, 27, { item: 'ki_capsule_large', n: 1 }),
     npc('ml_scientist', 'Lab Scientist', 'researcher', 28, 25, [
-      cond('done:A05', [say('researcher', 'You\'re the ones who chased the Doctor out? He rushed in and slammed the door! There\'s an old lever on the east cliff — it might open it.')], [say('researcher', 'This facility is closed! If the Doctor catches you here...')]),
+      cond('done:A05', [say('researcher', 'You\'re the ones who chased him in here? He slammed the door on me! There\'s an old maintenance lever on the east cliff. It should still work.')], [say('researcher', 'I only answered an advertisement. Quiet mountain laboratory, no questions. I should have asked some questions.')]),
     ]),
   );
   return m.build({ spawn: { x: 22, y: 25 }, music: 'lab', encounters: 'mountain_lab', encounterRate: 0.017 });
@@ -79,8 +79,8 @@ function labInner(): MapDef {
     foe('foe_a06', 'Security Sentinels', 'armored-sentinel', 20, 16, { story: 'A06', aggro: 70, patrol: { dx: 30, dy: 0 } }),
     foe('foe_a07', 'Android 17 pod', 'android-17', 20, 9, { story: 'A07', aggro: 90 }),
     foe('foe_a08', 'Android 18 pod', 'android-18', 21, 9, { story: 'A08', aggro: 90 }),
-    point('terminal', 'term_li1', 6, 20, { label: 'Terminal', script: record('rec_li1', 'Recording 2', 'Dr. Gero\'s log — "17 and 18 were never willing volunteers. I will make them useful regardless. 16 is a failure: too gentle."') }),
-    point('terminal', 'term_li2', 34, 20, { label: 'Terminal', script: record('rec_li2', 'Recording 3', 'Dr. Gero\'s log — "Cell is my masterpiece, built from the genes of the strongest warriors. A time traveler\'s information completes the design."') }),
+    point('terminal', 'term_li1', 6, 20, { label: 'Terminal', script: record('rec_li1', 'Recording 2', 'Dr. Gero\'s log. "Seventeen and Eighteen disobey. I took their names away and still they disobey. Sixteen is worse. I gave him my son\'s face, and he is gentle."') }),
+    point('terminal', 'term_li2', 34, 20, { label: 'Terminal', script: record('rec_li2', 'Recording 3', 'Dr. Gero\'s log. "I will not live to see the last one finished. The computer will grow it for me. It may take twenty years. I can be patient after death."') }),
     chest('ch_li1', 11, 24, { item: 'senzu_large', n: 1 }),
     point('sign', 'sign_li', 18, 20, { text: 'AUTHORIZED PERSONNEL ONLY — ANDROID ASSEMBLY WING.' }),
   );
@@ -115,19 +115,19 @@ function ginger(): MapDef {
     foe('foe_c02', 'Imperfect Cell', 'cell-imperfect', 24, 17, { story: 'C02', aggro: 76 }),
     foe('foe_c03', 'Cell Probes', 'cell-probe', 36, 17, { story: 'C03', aggro: 80 }),
     npc('gt_clue1', 'Frightened Mother', 'civilian', 18, 18, [
-      cond('done:C01', [say('civilian', 'The monster took my husband in the night... I only escaped because it was looking at something else.')], [say('civilian', 'Everyone I know just... disappeared. Their clothes were left on the road. Please, find out why.')]),
+      cond('done:C01', [say('civilian', 'He told me to hide in the cupboard. He said he would only be a minute. I kept counting. I counted all night.')], [say('civilian', 'My neighbour was waving at me. Then there was only her dress, lying in the road. Please don\'t go down there.')]),
     ]),
-    npc('gt_clue2', 'Old Man', 'civilian', 28, 18, [say('civilian', 'It came out of a strange machine near the square. It stared at me and said it was perfect. Then it looked up at the sky.')]),
+    npc('gt_clue2', 'Old Man', 'civilian', 28, 18, [say('civilian', 'That machine by the square has been there for years. Moss all over it. We thought it was art.')]),
     npc('q_cellar_voice', 'Muffled Voice', 'civilian', 9, 9, [
       cond('quest:ginger_survivors=none', [
         cond('done:C01', [
-          say('civilian', '(from a cellar) Please — somebody! There\'s a creature outside the door. I can\'t get out!'),
+          say('civilian', '(from a cellar) Is somebody there? Please! It\'s right outside the door. It keeps trying the handle!'),
           { t: 'quest', id: 'ginger_survivors', op: 'start' },
         ], [say('civilian', '(a faint knocking) ...')]),
       ], [
-        cond('quest:ginger_survivors=active && !opened:defeated:qf_ginger', [say('civilian', '(from the cellar) It\'s right outside! Please, hurry!')], [
+        cond('quest:ginger_survivors=active && !opened:defeated:qf_ginger', [say('civilian', '(from the cellar) It\'s stopped knocking. That\'s worse. Please hurry!')], [
           cond('quest:ginger_survivors=active', [
-            say('civilian', 'It\'s gone! You saved me. I\'ll follow you — please, take me to the evacuation truck at the east end.'),
+            say('civilian', 'It\'s gone? It\'s really gone? I heard a shuttle at the east end of town. Let me stay behind you. Right behind you.'),
             { t: 'quest', id: 'ginger_survivors', op: 'progress', key: 'rescued' },
             { t: 'set', flag: 'ginger_cellar_free' },
             { t: 'hide', entity: 'q_cellar_voice' },
@@ -139,12 +139,12 @@ function ginger(): MapDef {
     npc('q_truck', 'Evacuation Driver', 'civilian', 42, 17, [
       cond('quest:ginger_survivors=active', [
         cond('flag:ginger_cellar_free', [
-          say('civilian', 'You brought them back safely. Everyone aboard — we\'re getting out of here. Thank you!'),
+          say('civilian', 'One more! We kept a seat empty, just in case. Everybody aboard, we\'re leaving. Thank you!'),
           { t: 'quest', id: 'ginger_survivors', op: 'progress', key: 'evac' },
           { t: 'quest', id: 'ginger_survivors', op: 'complete' },
           { t: 'set', flag: 'ginger_survivor_evacuated' },
-        ], [say('civilian', 'Find anyone still hiding? Bring them here and we\'ll take them out.')]),
-      ], [say('civilian', 'We\'re moving everyone out as fast as we can.')]),
+        ], [say('civilian', 'I\'m not taking off while there\'s an empty seat. If anyone\'s still hiding, bring them here.')]),
+      ], [say('civilian', 'I drove a school bus until this morning. Same job, really. You count heads, and you don\'t leave anyone.')]),
     ]),
     chest('ch_gt1', 40, 12, { item: 'antidote', n: 2 }),
     chest('ch_gt2', 2, 27, { item: 'senzu_small', n: 3 }),

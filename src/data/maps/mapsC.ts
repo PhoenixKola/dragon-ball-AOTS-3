@@ -18,18 +18,18 @@ function island(): MapDef {
     point('heal', 'heal_ai', 8, 16, { label: 'Field Camp' }),
     point('travel', 'travel_ai', 8, 16, { label: 'Capsule Flyer' }),
     foe('foe_h01', 'Android 17', 'android-17', 14, 14, { story: 'H01', aggro: 80 }),
-    npc('npc_h02', 'Android 16', 'android-16', 16, 14, [say('a16', 'Please stand behind me.')], { story: 'H02', when: 'beat==H02', facing: 'right' }),
-    foe('foe_h03', 'Semi-Perfect Cell', 'cell-semi-perfect', 26, 14, { story: 'H03', aggro: 90 }),
+    npc('npc_h02', 'Android 16', 'android-16', 16, 14, [say('a16', 'There is a crab on the third rock. Please be careful where you step.')], { story: 'H02', when: 'beat==H02', facing: 'right' }),
+    foe('foe_h03', 'Cell', 'cell-imperfect', 26, 14, { story: 'H03', aggro: 90 }),
     npc('q_relay_tech', 'Radio Technician', 'researcher', 10, 14, [
       cond('quest:island_signal=none', [
         cond('done:H01', [
-          say('researcher', 'Something is tracking people along this shore with signal relays — I found three, hidden by the rocks. Switch them off before it can use them.'),
+          say('researcher', 'Somebody planted three signal relays along this shore, and they\'re all listening for footsteps. That thing is using them to hunt. Can you switch them off?'),
           { t: 'quest', id: 'island_signal', op: 'start' },
         ], [say('researcher', 'Do you hear that hum? Something is broadcasting from the rocks.')]),
       ], [
         cond('quest:island_signal=active', [
           cond('flag:relay_a && flag:relay_b && flag:relay_c', [
-            say('researcher', 'All three silent — the island\'s dark again. Here, take this.'),
+            say('researcher', 'All three have gone quiet. Now it has to look for people the hard way. Here, take this.'),
             { t: 'quest', id: 'island_signal', op: 'progress', key: 'report' },
             { t: 'quest', id: 'island_signal', op: 'complete' },
           ], [say('researcher', 'Three relays: two on the west shore, one past the bridge.')]),
@@ -51,38 +51,46 @@ function lookout(): MapDef {
   m.fill(4, 3, 24, 18, '.').fill(2, 6, 28, 12, '.').fill(14, 3, 4, 2, '=').fill(8, 6, 16, 14, ',').fill(15, 5, 2, 15, '=').fill(8, 12, 16, 2, '=');
   m.prop('palace', 11, 0, 10, 3, true).row('pillar', 8, 8, 2, 16).row('plant', 5, 8, 3, 4).prop('plant', 26, 14);
   m.e(
-    exit('lk_to_chamber', 14, 3, 4, 2, { map: 'time_chamber', x: 17, y: 18, facing: 'up' }, { requires: 'beat>=T01', lockedText: 'The Room of Spirit and Time is sealed. Only Capsule Corp\'s plan can open it — later.' }),
+    exit('lk_to_chamber', 14, 3, 4, 2, { map: 'time_chamber', x: 17, y: 18, facing: 'up' }, { requires: 'beat>=T01', lockedText: 'The door to the Room of Spirit and Time is shut. Nobody has a reason to open it yet.' }),
     point('save', 'save_lk', 8, 15, { label: 'Save Terminal' }),
     point('heal', 'heal_lk', 24, 15, { label: 'Spring of Rest' }),
     point('travel', 'travel_lk', 16, 18, { label: 'Capsule Flyer' }),
-    npc('npc_kami', 'Kami', 'kami', 16, 9, [say('kami', 'Piccolo. I have been waiting.')], { story: 'E_KAMI', when: 'beat==E_KAMI' }),
-    npc('lk_popo', 'Lookout Attendant', 'kami', 20, 9, [
-      cond('beat>=E_KAMI', [say('kami', 'Kami\'s presence is part of Piccolo now. The Lookout feels both emptier and fuller.')], [say('kami', 'Kami is waiting inside. Speak with him.')]),
+    npc('npc_kami', 'Kami', 'kami', 16, 9, [say('kami', 'Piccolo. I have been expecting you.')], { story: 'E_KAMI', when: 'beat==E_KAMI' }),
+    npc('lk_popo', 'Lookout Attendant', 'civilian-apron', 20, 9, [
+      cond('flag:cell_final_defeated', [say('attendant', 'The flowers have opened early this year. I like to think someone up there is showing off.')], [
+        cond('done:C02', [say('attendant', 'Dende waters the garden twice a day. Kami only ever did it once. I have not told either of them.')], [
+          cond('done:E_KAMI', [say('attendant', 'I set out two cups of tea this morning. It will take me some time to stop doing that.')], [say('attendant', 'Kami has been standing at the edge for days, looking down. He will not say what he sees.')]),
+        ]),
+      ]),
     ], { when: '!beat==E_KAMI' }),
     npc('q_dende', 'Dende', 'kami', 11, 10, [
+      { t: 'once', id: 'dende_intro', steps: [
+        say('dende', 'Hello! I\'m Dende. King Kai\'s voice reached us on New Namek. He said that Earth had lost its guardian, so I came as fast as I could.'),
+        say('dende', 'I can heal people, and I\'m working on the Dragon Balls. I\'ve never been a guardian before. Please don\'t tell anyone I\'m nervous.'),
+      ] },
       cond('quest:piccolo_training=none', [
-        cond('flag:piccolo_kami_merged', [
-          say('kami', 'Piccolo, I\'d like to see how you and Kami fight as one. I\'ll summon training sentinels — protect the training stone while you beat them.'),
+        cond('beat<=T04', [
+          say('dende', 'Piccolo, you and Kami have never fought as one with something to protect. I could set up a trial. Keep the training stone safe while you beat my sentinels.'),
           { t: 'quest', id: 'piccolo_training', op: 'start' },
-        ], [say('kami', 'Kami and Piccolo have much to discuss.')]),
+        ], [say('dende', 'The Dragon Balls are nearly awake. If anybody gets hurt out there, bring them to me.')]),
       ], [
         cond('quest:piccolo_training=active', [
           cond('opened:side:Q_PICCOLO', [
-            say('kami', 'Beautifully done! You held the stone without a scratch.'),
+            say('dende', 'You did it! There isn\'t a scratch on the stone. Kami would have pretended not to be impressed.'),
             { t: 'quest', id: 'piccolo_training', op: 'progress', key: 'trial' },
             { t: 'quest', id: 'piccolo_training', op: 'complete' },
           ], [
-            say('kami', 'Ready for the trial?'),
+            say('dende', 'Are you ready for the trial?'),
             { t: 'ask', prompt: 'Begin the Lookout trial?', choices: [{ label: 'Begin', steps: [{ t: 'battle', stage: 'Q_PICCOLO' }] }, { label: 'Later', steps: [] }] },
             cond('opened:side:Q_PICCOLO', [
-              say('kami', 'Beautifully done! You held the stone without a scratch.'),
+              say('dende', 'You did it! There isn\'t a scratch on the stone. Kami would have pretended not to be impressed.'),
               { t: 'quest', id: 'piccolo_training', op: 'progress', key: 'trial' },
               { t: 'quest', id: 'piccolo_training', op: 'complete' },
             ]),
           ]),
-        ], [say('kami', 'Thank you for taking care of the Lookout.')]),
+        ], [say('dende', 'Thank you for looking after me, too. It\'s a very big Lookout.')]),
       ]),
-    ]),
+    ], { when: 'done:C02' }),
     chest('ch_lk_research', 26, 8, { item: 'research_part', n: 1, when: 'done:T01' }),
     chest('ch_lk1', 4, 9, { item: 'senzu_small', n: 2 }),
   );
@@ -101,27 +109,27 @@ function chamber(): MapDef {
     point('heal', 'heal_tc', 28, 12, { label: 'Recovery Pad' }),
     foe('foe_t01', 'Training Sentinels', 'training-sentinel', 17, 7, { story: 'T01', aggro: 70, patrol: { dx: 24, dy: 0 } }),
     foe('foe_r01', 'Chamber Guardian', 'chamber-guardian', 17, 7, { story: 'R01', aggro: 70 }),
-    npc('q_chamber_master', 'Chamber Instructor', 'kami', 28, 8, [
+    npc('q_chamber_master', 'Chamber Overseer', 'training-sentinel', 28, 8, [
       cond('quest:chamber_mastery=none', [
         cond('done:T01', [
-          say('kami', 'You\'ve felt the strain of the chamber. Care to try a three-fighter spar? Two sentinels and a guardian. Fight as a team.'),
+          say('overseer', 'One year of solitude recorded. Next exercise available: two sentinels and one guardian against three fighters. Cooperation is mandatory.'),
           { t: 'quest', id: 'chamber_mastery', op: 'start' },
-        ], [say('kami', 'Train hard. A year passes for every day outside.')]),
+        ], [say('overseer', 'Welcome. Local time runs at 365 days per day. Gravity is ten times normal. Snacks are to your left.')]),
       ], [
         cond('quest:chamber_mastery=active', [
           cond('opened:side:Q_CHAMBER', [
-            say('kami', 'A flawless spar. The chamber is proud of you.'),
+            say('overseer', 'Exercise complete. Cooperation rating: excellent. This unit would clap, if it had been built with the hands for it.'),
             { t: 'quest', id: 'chamber_mastery', op: 'progress', key: 'spar' },
             { t: 'quest', id: 'chamber_mastery', op: 'complete' },
           ], [
             { t: 'ask', prompt: 'Begin the three-fighter spar?', choices: [{ label: 'Begin', steps: [{ t: 'battle', stage: 'Q_CHAMBER' }] }, { label: 'Later', steps: [] }] },
             cond('opened:side:Q_CHAMBER', [
-              say('kami', 'A flawless spar. The chamber is proud of you.'),
+              say('overseer', 'Exercise complete. Cooperation rating: excellent. This unit would clap, if it had been built with the hands for it.'),
               { t: 'quest', id: 'chamber_mastery', op: 'progress', key: 'spar' },
               { t: 'quest', id: 'chamber_mastery', op: 'complete' },
             ]),
           ]),
-        ], [say('kami', 'Stay as long as you like.')]),
+        ], [say('overseer', 'No further exercises. You may stay. This unit does not get many visitors.')]),
       ]),
     ]),
     chest('ch_tc_research', 30, 4, { item: 'research_part', n: 1 }),
@@ -144,14 +152,14 @@ function approach(): MapDef {
     point('heal', 'heal_ca', 22, 13, { label: 'First Aid Station' }),
     point('shop', 'shop_ca', 22, 9, { shop: 'cell_games_approach', label: 'Tournament Stall' }),
     point('travel', 'travel_ca', 4, 13, { label: 'Capsule Flyer' }),
-    npc('ca_official', 'Tournament Official', 'civilian', 38, 13, [
-      cond('flag:games_started', [say('civilian', 'The tournament is underway. Good luck!')], [
-        cond('flag:ponr_accepted', [say('civilian', 'You\'re cleared to enter the arena. The ring is just ahead.')], [
-          say('civilian', 'Beyond this point there is no way back until the Games are decided. Make sure you are ready: heal, shop, finish what remains.'),
+    npc('ca_official', 'Tournament Official', 'announcer', 38, 13, [
+      cond('flag:games_started', [say('official', 'The tournament is underway. Good luck. To all of us, I suppose.')], [
+        cond('flag:ponr_accepted', [say('official', 'You are on the list. The ring is straight ahead. I will be behind this very solid desk.')], [
+          say('official', 'Past this point there is no way back until the Games are decided. Rest, shop, and finish anything you would regret leaving undone.'),
           { t: 'ask', prompt: 'Enter the Cell Games arena?', choices: [
             { label: 'Not yet', steps: [] },
-            { label: 'Show me what I can still do', steps: [{ t: 'say', who: 'civilian', text: 'Unfinished optional quests will close once the Games begin. Check your Journal for any still marked active or available.' }] },
-            { label: 'I\'m ready', steps: [{ t: 'set', flag: 'ponr_accepted' }, { t: 'say', who: 'civilian', text: 'The path is open. May the Earth be with you.' }] },
+            { label: 'What would I leave undone?', steps: [{ t: 'loose_ends', who: 'official', before: 'G01' }] },
+            { label: 'I\'m ready', steps: [{ t: 'set', flag: 'ponr_accepted' }, say('official', 'Then the path is open. My daughter is watching this on television. Please win.')] },
           ] },
         ]),
       ]),
@@ -159,50 +167,50 @@ function approach(): MapDef {
     npc('q_healer', 'Medic', 'researcher', 20, 15, [
       cond('quest:earth_defenders=none', [
         cond('done:R01', [
-          say('researcher', 'We\'re setting up a heal station for the fighters. We\'re short — three Senzu Fragments and two Antidotes would help everyone.'),
+          say('medic', 'We\'re setting up an aid station for the fighters, and we\'re short on everything. Three Senzu Fragments and two Antidotes would make a real difference.'),
           { t: 'quest', id: 'earth_defenders', op: 'start' },
-        ], [say('researcher', 'We\'re preparing the medical tent. It\'s going to be a long day.')]),
+        ], [say('medic', 'Bandages, splints, ice. I don\'t know what you pack for the end of the world.')]),
       ], [
         cond('quest:earth_defenders=active', [
           cond('item:senzu_small>=3 && item:antidote>=2', [
-            say('researcher', 'That\'s everything we need! Thank you — truly.'),
+            say('medic', 'That\'s all of it! Whatever happens in that ring, nobody comes back to an empty tent. Thank you.'),
             { t: 'quest', id: 'earth_defenders', op: 'progress', key: 'supplies' },
             { t: 'quest', id: 'earth_defenders', op: 'complete' },
-          ], [say('researcher', 'Three Senzu Fragments and two Antidotes, please. You can buy them at the stall.')]),
-        ], [say('researcher', 'The station is stocked. Thank you.')]),
+          ], [say('medic', 'Three Senzu Fragments and two Antidotes, please. The stall sells them.')]),
+        ], [say('medic', 'We\'re stocked and ready. Now please don\'t give us a reason to use any of it.')]),
       ]),
     ]),
     npc('q_scientist', 'Field Scientist', 'researcher', 26, 18, [
       cond('quest:cell_games_witness=none', [
         cond('done:R02', [
-          say('researcher', 'I\'m recording everything people remember of Cell. If you talk to three spectators and tell me what you hear, I\'ll make it worth your while.'),
+          say('researcher', 'If we lose, someone should know what happened here. I\'m writing it down. Would you ask three of the spectators what they remember about Cell?'),
           { t: 'quest', id: 'cell_games_witness', op: 'start' },
-        ], [say('researcher', 'Fascinating creature. Terrifying creature.')]),
+        ], [say('researcher', 'He built that ring by hand, you know. He measured the tiles. I find that worse than the rest of it.')]),
       ], [
         cond('quest:cell_games_witness=active', [
           cond('flag:wit_a && flag:wit_b && flag:wit_c', [
-            say('researcher', 'This is incredible testimony. Thank you — you\'ve helped the world remember.'),
+            say('researcher', 'So many small, ordinary details. That\'s what makes it true. Thank you. I\'ll make sure it gets remembered.'),
             { t: 'quest', id: 'cell_games_witness', op: 'progress', key: 'report' },
             { t: 'quest', id: 'cell_games_witness', op: 'complete' },
           ], [say('researcher', 'Three spectators, please. They\'re around the tents and the benches.')]),
-        ], [say('researcher', 'The record is in the archives.')]),
+        ], [say('researcher', 'I left the last page blank. I\'d like you to be the ones who fill it.')]),
       ]),
     ]),
     npc('wit_a', 'Spectator', 'civilian', 8, 11, [
-      say('civilian', 'I saw him swallow a whole city. Whole. He did not even blink.'),
+      say('civilian', 'I drove a delivery route through Ginger Town. Every porch light was still on. That is what I remember. All the porch lights.'),
       cond('quest:cell_games_witness=active && !flag:wit_a', [{ t: 'set', flag: 'wit_a' }, { t: 'quest', id: 'cell_games_witness', op: 'progress', key: 'witnesses' }]),
     ]),
     npc('wit_b', 'Spectator', 'civilian', 24, 11, [
-      say('civilian', 'My neighbours packed up and left. I didn\'t. My family fought in every war this planet has had.'),
+      say('civilian', 'My neighbours packed up and left. I asked them where they were going, and nobody had an answer. So I came here.'),
       cond('quest:cell_games_witness=active && !flag:wit_b', [{ t: 'set', flag: 'wit_b' }, { t: 'quest', id: 'cell_games_witness', op: 'progress', key: 'witnesses' }]),
     ]),
     npc('wit_c', 'Spectator', 'civilian', 34, 17, [
-      say('civilian', 'That green creature smiled at me — no, at everyone. Like he was counting.'),
+      say('civilian', 'He was on every channel at once. He thanked the camera crew by name. Then he told us how long we had left.'),
       cond('quest:cell_games_witness=active && !flag:wit_c', [{ t: 'set', flag: 'wit_c' }, { t: 'quest', id: 'cell_games_witness', op: 'progress', key: 'witnesses' }]),
     ]),
     npc('ca_satan', 'Mr. Satan', 'mr-satan', 33, 9, [
-      say('satan', 'Ha ha! I am Hercule, World Champion! Cell is going down in one punch, you watch!'),
-      say('narrator', 'Everyone politely avoids pointing out that Mr. Satan is not going to win.'),
+      say('satan', 'Ha ha! Never fear, the World Champion is here! Mr. Satan will finish this Cell character in one punch!'),
+      say('narrator', 'His hands are shaking. He has noticed that you noticed. He puts them behind his back.'),
     ]),
     chest('ch_ca1', 40, 21, { item: 'senzu_large', n: 1 }),
     chest('ch_ca2', 2, 22, { item: 'ki_capsule_large', n: 2 }),
@@ -223,12 +231,12 @@ function arena(): MapDef {
     foe('foe_g03', 'Cell Juniors', 'cell-junior', 22, 14, { story: 'G03', aggro: 80 }),
     foe('foe_g04', 'Cell Juniors', 'cell-junior', 22, 14, { story: 'G04', aggro: 80 }),
     foe('foe_g05', 'Perfect Cell', 'cell-perfect', 23, 14, { story: 'G05', aggro: 80 }),
-    foe('foe_g06', 'Super Perfect Cell', 'cell-super-perfect', 23, 14, { story: 'G06', aggro: 80 }),
+    foe('foe_g06', 'A shape in the smoke', 'cell-super-perfect', 23, 14, { story: 'G06', aggro: 80, silhouette: true }),
     foe('foe_g07', 'Super Perfect Cell', 'cell-super-perfect', 23, 14, { story: 'G07', aggro: 80 }),
     npc('cg_satan', 'Mr. Satan', 'mr-satan', 12, 9, [
-      cond('done:G02', [say('satan', 'That kid... that kid is stronger than me? Maybe I should let him handle this one.')], [say('satan', 'Stand back, everybody! The champion will soften him up!')]),
+      cond('done:G02', [say('satan', 'That big fellow... he asked me to carry him over to the boy. I\'ve never been so scared in my life. But he asked.')], [say('satan', 'Stand back, everybody! The champion is... stretching!')]),
     ], { when: '!done:G04' }),
-    npc('cg_vegeta', 'Vegeta', 'vegeta-base', 10, 17, [say('vegeta', 'Do not wait for me. Everyone you protect is behind you.')], { when: 'beat>=G03 && beat<G07' }),
+    npc('cg_vegeta', 'Vegeta', 'vegeta-base', 10, 17, [say('vegeta', 'Stop looking at me and look at him. If you die, I will have to fight that thing next.')], { when: 'beat>=G03 && beat<G07' }),
     point('save', 'save_cg', 3, 11, { label: 'Save Terminal', when: '!flag:games_started' }),
     point('heal', 'heal_cg', 3, 17, { label: 'Recovery Station', when: '!flag:games_started' }),
   );

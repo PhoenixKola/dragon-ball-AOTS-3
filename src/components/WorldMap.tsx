@@ -50,25 +50,30 @@ function terrainPaths(map: MapDef): Record<string, string> {
   return Object.fromEntries(Object.entries(paths).map(([k, cells]) => [k, cells.join('')]));
 }
 
-function markerShape(m: Marker) {
-  if (m.kind === 'goal') return <><circle cx={m.x} cy={m.y} r="0.42" className="map-goal-halo" /><path d={`M${m.x} ${m.y - 0.34}l0.34 0.34-0.34 0.34-0.34-0.34z`} className="map-goal" /></>;
-  if (m.kind === 'exit') return <rect x={m.x - 0.26} y={m.y - 0.26} width="0.52" height="0.52" rx="0.04" className="map-exit" />;
-  if (m.kind === 'chest' || m.kind === 'opened') return <path d={`M${m.x - 0.3} ${m.y - 0.22}h0.6v0.44h-0.6z`} className={m.kind === 'opened' ? 'map-opened' : 'map-chest'} />;
-  if (m.kind === 'foe') return <circle cx={m.x} cy={m.y} r="0.22" className="map-foe" />;
-  if (m.kind === 'save') return <path d={`M${m.x - 0.22} ${m.y - 0.22}h0.44v0.44h-0.44z`} className="map-save" />;
-  if (m.kind === 'heal') return <path d={`M${m.x - 0.3} ${m.y - 0.12}h0.6v0.24h-0.6z M${m.x - 0.12} ${m.y - 0.3}h0.24v0.6h-0.24z`} className="map-heal" />;
-  if (m.kind === 'shop') return <path d={`M${m.x} ${m.y - 0.3}l0.3 0.55h-0.6z`} className="map-shop" />;
-  if (m.kind === 'travel') return <path d={`M${m.x - 0.3} ${m.y + 0.24}l0.6-0.48-0.6-0.48z`} className="map-travel" />;
-  if (m.kind === 'point') return <circle cx={m.x} cy={m.y} r="0.17" className="map-point" />;
-  return <circle cx={m.x} cy={m.y} r="0.2" className="map-npc" />;
+function markerShape({ kind }: Marker) {
+  switch (kind) {
+    case 'goal': return <><circle r="0.62" className="map-goal-halo" /><path d="M0-.4.4 0 0 .4-.4 0Z" className="map-goal" /></>;
+    case 'exit': return <rect x="-.26" y="-.26" width=".52" height=".52" className="map-exit" />;
+    case 'chest':
+    case 'opened': return <rect x="-.3" y="-.22" width=".6" height=".44" className={kind === 'opened' ? 'map-opened' : 'map-chest'} />;
+    case 'foe': return <circle r=".24" className="map-foe" />;
+    case 'save':
+    case 'heal':
+    case 'shop':
+    case 'travel': return <circle r=".26" className="map-service" />;
+    case 'point': return <circle r=".17" className="map-point" />;
+    default: return <circle r=".22" className="map-npc" />;
+  }
 }
 
-export function WorldMapDiagram({ map, game, position, className = '' }: { map: MapDef; game: GameState; position: WorldMapPosition | null; className?: string }) {
+export function WorldMapDiagram({ map, game, position, className = '', compact = false }: { map: MapDef; game: GameState; position: WorldMapPosition | null; className?: string; compact?: boolean }) {
   const paths = useMemo(() => terrainPaths(map), [map]);
   const markers = useMemo(() => map.entities.map((e) => markerFor(game, e)).filter((x): x is Marker => !!x), [game, map]);
   const here = position?.mapId === map.id ? position : null;
   const px = (here?.x ?? game.x) / TILE;
   const py = (here?.y ?? game.y) / TILE;
+  // markers are drawn at a fixed share of the picture, so they stay readable on maps of any size
+  const k = map.width / (compact ? 16 : 34);
   const angle = here?.facing === 'up' ? -90 : here?.facing === 'down' ? 90 : here?.facing === 'left' ? 180 : 0;
   return (
     <svg className={`world-map-diagram ${className}`} style={{ aspectRatio: `${map.width} / ${map.height}` }} viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={`${map.name} field map. The glowing arrow marks your position; gold marks the current story objective.`}>
@@ -80,10 +85,9 @@ export function WorldMapDiagram({ map, game, position, className = '' }: { map: 
       {Object.entries(paths).map(([tile, d]) => d && <path key={tile} d={d} fill={TILE_COLOR[tile]} />)}
       <rect width={map.width} height={map.height} fill={`url(#map-grid-${map.id})`} pointerEvents="none" />
       <rect width={map.width} height={map.height} fill={`url(#map-sheen-${map.id})`} pointerEvents="none" />
-      <rect className="map-frame" x="0.12" y="0.12" width={map.width - 0.24} height={map.height - 0.24} rx="0.35" />
-      {markers.map((m) => <g key={m.id}>{markerShape(m)}<title>{m.label}</title></g>)}
+      {markers.map((m) => <g key={m.id} transform={`translate(${m.x} ${m.y}) scale(${k})`}>{markerShape(m)}<title>{m.label}</title></g>)}
       {here && <rect className="map-camera" x={here.viewport.x} y={here.viewport.y} width={here.viewport.w} height={here.viewport.h} />}
-      <g transform={`translate(${px} ${py}) rotate(${angle})`} className="map-player">
+      <g transform={`translate(${px} ${py}) rotate(${angle}) scale(${k})`} className="map-player">
         <circle r="0.48" className="map-player-halo" />
         <path d="M0 -0.42L0.32 0.27L0 0.12L-0.32 0.27Z" />
       </g>

@@ -1,0 +1,30 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--text); font-family: var(--font-body); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+ul, ol { list-style: none; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+small { font-size: 0.82em; color: var(--mute); }
+img { display: block; }
+:focus { outline: none; }
+
+.stage-wrap { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
+/* everything inside the 16:9 stage is sized in em, so one font-size scales the whole interface */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink-950);
+  font-size: clamp(10px, min(1.4vw, 2.489vh), 27px);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+#game-root { position: absolute; inset: 0; }
+#game-root canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; display: block; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

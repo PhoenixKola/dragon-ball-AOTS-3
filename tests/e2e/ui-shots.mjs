@@ -4,21 +4,23 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const PORT = Number(process.env.UI_SHOTS_PORT || 5278);
-const OUT = 'docs/ui-evidence';
+const OUT = process.env.UI_OUT || 'docs/ui-evidence';
 mkdirSync(OUT, { recursive: true });
 const vite = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'pipe' });
 let ready = false;
 vite.stdout.on('data', (d) => { if (String(d).includes('Local')) ready = true; });
 vite.stderr.on('data', (d) => process.stderr.write(d));
-for (let i = 0; i < 100 && !ready; i++) await new Promise((r) => setTimeout(r, 200));
+for (let i = 0; i < 900 && !ready; i++) await new Promise((r) => setTimeout(r, 200));
 
-const VIEWPORTS = [[900, 600], [1024, 600], [1280, 720], [1920, 1080]];
-const MENU_TABS = { 'menu-status': 'Status', 'menu-party': 'Party', 'menu-abilities': 'Abilities', 'menu-items': 'Items', 'menu-equipment': 'Equipment', 'menu-journal': 'Journal', 'menu-options': 'Options', 'menu-save': 'Save' };
-const SCENES = ['title', 'title-nosave', 'title-loading', 'title-newgame', 'title-options', 'world', ...Object.keys(MENU_TABS), 'shop', 'travel', 'save', 'options', 'help', 'credits', 'confirm', 'dialogue', 'dialogue-narrator', 'choice', 'card', 'caption', 'toast', 'battle-input', 'battle-skills', 'battle-target', 'battle-guard', 'battle-reduced', 'battle-anim', 'battle-tutorial', 'rewards', 'defeat'];
+// Optional filters for a quick look: UI_VIEWPORTS=1280x720 UI_SCENES=title,dialogue
+const VIEWPORTS = process.env.UI_VIEWPORTS ? process.env.UI_VIEWPORTS.split(',').map((v) => v.split('x').map(Number)) : [[900, 600], [1024, 600], [1280, 720], [1920, 1080]];
+const MENU_TABS = { 'menu-status': 'Status', 'menu-party': 'Party', 'menu-abilities': 'Abilities', 'menu-items': 'Items', 'menu-equipment': 'Equipment', 'menu-journal': 'Journal', 'menu-map': 'Map', 'menu-options': 'Options', 'menu-save': 'Save' };
+const ALL_SCENES = ['title', 'title-nosave', 'title-loading', 'title-newgame', 'title-options', 'world', ...Object.keys(MENU_TABS), 'shop', 'travel', 'save', 'options', 'help', 'credits', 'confirm', 'dialogue', 'dialogue-narrator', 'dialogue-shout', 'dialogue-thought', 'dialogue-log', 'choice', 'card', 'card-chapter', 'caption', 'toast', 'battle-input', 'battle-skills', 'battle-target', 'battle-guard', 'battle-reduced', 'battle-anim', 'battle-tutorial', 'rewards', 'defeat'];
+const SCENES = process.env.UI_SCENES ? process.env.UI_SCENES.split(',') : ALL_SCENES;
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const report = [];
-for (const [w, h] of VIEWPORTS) {
+await Promise.all(VIEWPORTS.map(async ([w, h]) => {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -26,10 +28,11 @@ for (const [w, h] of VIEWPORTS) {
   const net = [];
   page.on('request', (r) => { if (!r.url().startsWith(`http://127.0.0.1:${PORT}`) && !r.url().startsWith('data:')) net.push(r.url()); });
   for (const s of SCENES) {
-    const q = s === 'battle-target' ? 'battle-input' : s;
+    const q = s === 'battle-target' ? 'battle-input' : s === 'dialogue-log' ? 'dialogue-thought' : s;
     await page.goto(`http://127.0.0.1:${PORT}/ui-harness.html?s=${q}`, { timeout: 120000 });
     await page.waitForSelector('.stage', { timeout: 15000 });
-    await page.waitForTimeout(400);
+    if (s !== 'title-loading') await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
     if (MENU_TABS[s]) await page.getByRole('tab', { name: MENU_TABS[s], exact: true }).click().catch(() => {});
     if (s === 'battle-skills') await page.getByRole('button', { name: /Techniques/ }).first().click().catch(() => {});
     if (s === 'battle-target') {
@@ -37,7 +40,8 @@ for (const [w, h] of VIEWPORTS) {
       await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(150);
     }
-    if (s === 'dialogue') await page.waitForTimeout(1500);
+    if (s === 'dialogue-log') await page.keyboard.press('h');
+    if (s.startsWith('dialogue')) await page.waitForTimeout(1500);
     await page.waitForTimeout(250);
     const m = await page.evaluate(() => {
       const de = document.documentElement;
@@ -77,7 +81,7 @@ for (const [w, h] of VIEWPORTS) {
   }
   report.push({ scene: '_errors', w, h, errors, externalRequests: net });
   await page.close();
-}
+}));
 await browser.close();
 vite.kill();
 writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 1));

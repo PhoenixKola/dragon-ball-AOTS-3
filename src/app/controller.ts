@@ -45,6 +45,7 @@ export class GameController {
       },
       music: (k) => h.music(k),
       sfx: (k) => h.sfx(k),
+      credits: () => h.credits(),
       toast: (t) => h.toast(t),
       battle: (stage, kind) => this.runBattle(stage, stage.id.startsWith('SIM_') ? 'sim' : kind),
       autosave: () => h.autosave(),
@@ -108,8 +109,7 @@ export class GameController {
       case 'foe': return this.foe(ev.entity);
       case 'encounter': {
         const stage = randomStage(this.world.map.id, ev.enemies, ev.p);
-        const r = await this.runBattle(stage, 'random', { enemyIds: ev.enemies, p: ev.p });
-        void r;
+        await this.runBattle(stage, 'random', { enemyIds: ev.enemies, p: ev.p });
         return;
       }
       case 'interact': return this.interact(ev.entity);
@@ -237,7 +237,7 @@ export class GameController {
   objective(): { text: string; where: string } {
     const b = BEATS[this.state.beat];
     if (!b) return { text: 'The Cell Saga is complete. Train, rematch, or explore.', where: 'Capsule Corp simulation room' };
-    return { text: b.objective, where: `${MAPS[b.map].name}: ${b.where}` };
+    return { text: b.objective, where: b.map === this.state.mapId ? b.where : `${MAPS[b.map].name}: ${b.where}` };
   }
 }
 

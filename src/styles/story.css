@@ -1,0 +1,31 @@
+.dialogue { position: absolute; inset: auto 5% 4%; z-index: 35; display: flex; align-items: flex-end; cursor: pointer; }
+.dialogue-portrait { z-index: 1; --size: 9.5em; margin-right: -1.2em; border-radius: 0.4em; box-shadow: inset 0 0 0 3px var(--accent), 0 0.4em 1em rgb(0 0 0 / 0.6); }
+.dialogue-body {
+  --edge: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 35%, var(--ink-900)) 55%); --surface: linear-gradient(170deg, rgb(17 25 52 / 0.97), rgb(7 10 22 / 0.97)); --cut: 1em;
+  flex: 1; min-width: 0; min-height: 8em; padding: 1.35em 1.6em 0.5em 2.4em; display: flex; flex-direction: column;
+}
+.nameplate { position: absolute; top: -0.95em; left: 1.8em; isolation: isolate; padding: 0.05em 1.3em; font: italic 700 1.3em/1.4 var(--font-display); color: #0d1020; &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: skewX(-14deg); } }
+.dialogue-text { flex: 1; min-height: 4.1em; max-width: 62ch; font-size: 1.22em; line-height: 1.42; white-space: pre-wrap; }
+.dialogue-rest { visibility: hidden; }
+.dialogue-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.3em; font-size: 0.82em; }
+.advance { display: grid; place-items: center; width: 2.4em; height: 2.4em; margin-left: 0.4em; opacity: 0; i { border: 0.45em solid transparent; border-top-color: var(--gold); border-bottom: 0; } &.ready { opacity: 1; i { animation: nudge 0.9s infinite ease-in-out; } } }
+
+.dialogue.is-narration .dialogue-body { --edge: transparent; --surface: linear-gradient(90deg, transparent, rgb(5 8 18 / 0.93) 16% 84%, transparent); padding-inline: 14%; }
+.dialogue.is-narration .dialogue-text { max-width: none; text-align: center; font-style: italic; text-wrap: balance; }
+.dialogue.mood-shout { .dialogue-text { font-weight: 800; font-size: 1.42em; line-height: 1.3; min-height: 3.5em; } .dialogue-body { --edge: var(--accent); --edge-w: 4px; } }
+.dialogue.mood-whisper .dialogue-text { font-size: 1.08em; min-height: 4.6em; color: #c4cce4; }
+.dialogue.mood-thought { .dialogue-text { font-style: italic; color: #cfd9f6; } .dialogue-portrait { filter: saturate(0.55) brightness(0.85); } .dialogue-body { --edge: color-mix(in srgb, var(--accent) 45%, var(--ink-800)); } }
+
+.overlay-log { z-index: 55; }
+.convo-log { height: 100%; }
+.log-line { display: grid; grid-template-columns: 8em minmax(0, 62ch); gap: 1em; line-height: 1.4; b { text-align: right; color: var(--accent); } &.is-narration { font-style: italic; color: var(--mute); span { grid-column: 2; } } &.mood-shout span { font-weight: 700; } &.mood-thought span { font-style: italic; } }
+
+.choice { --edge: var(--gold); position: absolute; right: 5%; bottom: 34%; z-index: 36; display: grid; gap: 0.35em; min-width: 20em; max-width: 34em; padding: 1em 1.2em 1.1em; }
+.choice-prompt { padding-bottom: 0.4em; font: 700 1.25em/1.2 var(--font-display); color: var(--gold-soft); }
+.choice-btn { padding: 0.55em 1.1em; font-weight: 600; border-radius: 0.2em; background: rgb(255 255 255 / 0.06); &:hover { background: rgb(255 255 255 / 0.12); } &:focus-visible { color: var(--on-gold); background: var(--ki-flame); } }
+
+.card-overlay { position: absolute; inset: 0; z-index: 38; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgb(20 26 54 / 0.96), rgb(3 4 10 / 0.99) 70%); animation: fade 0.45s both; }
+.card-inner { padding: 1.2em 3em; text-align: center; h1 { max-width: 16em; font-size: 4em; font-style: italic; letter-spacing: -0.01em; } p { font-size: 1.35em; color: var(--gold); } &::before, &::after { content: ""; display: block; height: 0.18em; margin: 1.3em auto; background: linear-gradient(90deg, transparent, var(--gold), var(--orange), transparent); animation: streak 0.8s var(--ease-out) both; } }
+
+.caption { position: absolute; inset: auto 0 9%; z-index: 33; padding: 0.7em 14%; text-align: center; background: linear-gradient(90deg, transparent, rgb(4 6 14 / 0.86) 20% 80%, transparent); animation: fade 0.35s both; span { display: inline-block; max-width: 56ch; font-size: 1.25em; font-style: italic; line-height: 1.4; text-wrap: balance; } }
+.cutscene-skip { position: absolute; right: 1.4em; bottom: 1em; z-index: 34; font-size: 0.85em; background: rgb(4 6 14 / 0.6); }

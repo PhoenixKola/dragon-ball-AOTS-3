@@ -32,7 +32,7 @@
  {
   "name": "state identical after reload",
   "ok": true,
-  "detail": "{\"before\":{\"beat\":17,\"zeni\":3534,\"map\":\"capsule_corp\",\"party\":[\"trunks\",\"gohan\",\"vegeta\"]},\"after\":{\"beat\":17,\"zeni\":3534,\"map\":\"capsule_corp\",\"party\":[\"trunks\",\"gohan\",\"vegeta\"]}}"
+  "detail": "{\"before\":{\"beat\":17,\"zeni\":3538,\"map\":\"capsule_corp\",\"party\":[\"gohan\",\"trunks\",\"vegeta\"]},\"after\":{\"beat\":17,\"zeni\":3538,\"map\":\"capsule_corp\",\"party\":[\"gohan\",\"trunks\",\"vegeta\"]}}"
  },
  {
   "name": "no horizontal page scroll at 1024x600",
@@ -42,7 +42,7 @@
  {
   "name": "FPS reported at 1024x600 (software GL in headless Chrome; not a hardware benchmark)",
   "ok": true,
-  "detail": "51 fps"
+  "detail": "49 fps"
  },
  {
   "name": "no horizontal page scroll at 1280x720",
@@ -52,7 +52,7 @@
  {
   "name": "FPS reported at 1280x720 (software GL in headless Chrome; not a hardware benchmark)",
   "ok": true,
-  "detail": "52 fps"
+  "detail": "35 fps"
  },
  {
   "name": "no horizontal page scroll at 1920x1080",
@@ -62,7 +62,7 @@
  {
   "name": "FPS reported at 1920x1080 (software GL in headless Chrome; not a hardware benchmark)",
   "ok": true,
-  "detail": "51 fps"
+  "detail": "41 fps"
  },
  {
   "name": "settings persist (reduced motion, mute, guard assist)",

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { api, useUI } from '../app/store';
+import { api, usePick } from '../app/store';
 import { ITEMS } from '../data/items';
 import { shopStock } from '../systems/progression';
 import { heroName, iconForItem } from './helpers';
-import { Btn, RefIcon, cx } from './ui';
-import { Shell } from './screens';
+import { Btn, RefIcon, Segmented, Shell, cx } from './ui';
 
 const MOD_LABEL: Record<string, string> = { atk: 'ATK', def: 'DEF', spd: 'SPD', hp: 'HP', ki: 'Ki', rageGain: 'Rage gain', guardAssist: 'Guard window', drainResist: 'Drain resist', crit: 'Crit' };
 
@@ -15,9 +14,7 @@ export function modText(id: string): string {
 }
 
 export function ShopOverlay() {
-  const ui = useUI();
-  const game = ui.game;
-  const shop = ui.shop;
+  const { game, shop } = usePick('game', 'shop');
   const [tab, setTab] = useState<'buy' | 'sell'>('buy');
   const [sel, setSel] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
@@ -29,7 +26,7 @@ export function ShopOverlay() {
 
   useEffect(() => {
     if (!list.includes(sel ?? '')) setSel(list[0] ?? null);
-  }, [tab, list.join(',')]); 
+  }, [tab, list.join(',')]);
   useEffect(() => setQty(1), [sel, tab]);
 
   if (!game || !shop) return null;
@@ -52,17 +49,14 @@ export function ShopOverlay() {
     <Shell title={shop.name} onClose={() => api.closeShop()} wide>
       <div className="shop">
         <div className="shop-top">
-          <div className="seg">
-            <Btn small pressed={tab === 'buy'} className={tab === 'buy' ? 'on' : ''} onClick={() => setTab('buy')}>Buy</Btn>
-            <Btn small pressed={tab === 'sell'} className={tab === 'sell' ? 'on' : ''} onClick={() => setTab('sell')}>Sell</Btn>
-          </div>
-          <span className="zeni" aria-label="Zeni">Zeni: <b>{game.zeni}</b></span>
+          <Segmented label="Trade" value={tab} options={[{ v: 'buy', label: 'Buy' }, { v: 'sell', label: 'Sell' }]} onChange={setTab} />
+          <span className="zeni" aria-label="Zeni">Zeni <b>{game.zeni.toLocaleString()}</b></span>
         </div>
         <div className="shop-main">
           <div className="list scroll" role="listbox" aria-label={tab === 'buy' ? 'For sale' : 'Your items'}>
             {list.length === 0 && <p className="hint pad">{tab === 'buy' ? 'Nothing for sale right now.' : 'You have nothing to sell.'}</p>}
-            {list.map((id) => (
-              <button key={id} type="button" data-nav="" role="option" aria-selected={sel === id} className={cx('list-btn', sel === id && 'selected')} onClick={() => { setSel(id); setMsg(null); }}>
+            {list.map((id, i) => (
+              <button key={id} type="button" data-nav="" data-autofocus={i === 0 ? '' : undefined} role="option" aria-selected={sel === id} className={cx('list-btn', sel === id && 'selected')} onClick={() => { setSel(id); setMsg(null); }}>
                 <RefIcon r={iconForItem(id)} alt={ITEMS[id].name} size="sm" />
                 <span className="grow">{ITEMS[id].name}</span>
                 <span className="price">{tab === 'buy' ? ITEMS[id].price : ITEMS[id].sell}z</span>

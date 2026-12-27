@@ -210,10 +210,13 @@ export function refundTraining(s: GameState, h: HeroId): number {
 }
 
 /* ------------------------------------------------------------------ party */
-export function joinHero(s: GameState, h: HeroId) {
+/** `inFor` hands the returning hero that fighter's active slot when the party is full. */
+export function joinHero(s: GameState, h: HeroId, inFor?: HeroId) {
   if (!s.joined.includes(h)) s.joined.push(h);
   s.away = s.away.filter((x) => x !== h);
-  if (s.party.length < MAX_PARTY && !s.party.includes(h)) s.party.push(h);
+  if (s.party.includes(h)) return;
+  if (s.party.length < MAX_PARTY) s.party.push(h);
+  else if (inFor && s.party.includes(inFor)) s.party = s.party.map((x) => (x === inFor ? h : x));
 }
 export function leaveHero(s: GameState, h: HeroId) {
   if (!s.away.includes(h)) s.away.push(h);

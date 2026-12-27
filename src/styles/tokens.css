@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+
+  --ink-950: #05070e;
+  --ink-900: #090e1c;
+  --ink-800: #0f1730;
+  --ink-700: #172243;
+  --ink-600: #21305c;
+  --line: #3b5291;
+  --line-soft: #26355f;
+
+  --text: #f6f1e4;
+  --mute: #aab4d2;
+  --gold: #ffc53d;
+  --gold-soft: #ffe39a;
+  --orange: #ff8b1f;
+  --on-gold: #231200;
+
+  --good: #7be8a0;
+  --bad: #ff8078;
+  --warn: #ffd36b;
+  --hp: #43d66f;
+  --ki: #3da9ff;
+  --rage: #ff5a36;
+  --xp: #d9ac4a;
+
+  --ki-flame: linear-gradient(100deg, var(--gold-soft), var(--gold) 35%, var(--orange));
+  --surface-panel: linear-gradient(160deg, #18244a, #0d1530 60%);
+  --surface-glass: linear-gradient(160deg, rgb(20 30 62 / 0.92), rgb(8 12 26 / 0.9));
+
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-display: "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+
+  --cut: 0.7em;
+  --edge-w: 2px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

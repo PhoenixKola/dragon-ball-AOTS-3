@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
+import type { Mood } from '../types/script';
 import type { BattleAction, BattleEvent, FormId, GuardGrade, HeroId, StatusKind } from '../types';
 import type { GameState } from '../systems/gameState';
 import type { RewardSummary } from '../systems/progression';
@@ -16,9 +17,11 @@ export interface Settings {
   reducedMotion: boolean;
   screenShake: number;
   showTutorials: boolean;
+  /** dialogue moves on by itself after a readable pause */
+  autoAdvance: boolean;
 }
 export const DEFAULT_SETTINGS: Settings = {
-  master: 0.8, music: 0.6, sfx: 0.8, muted: false, textSpeed: 'normal', battleSpeed: 1, guardMode: 'standard', reducedMotion: false, screenShake: 1, showTutorials: true,
+  master: 0.8, music: 0.6, sfx: 0.8, muted: false, textSpeed: 'normal', battleSpeed: 1, guardMode: 'standard', reducedMotion: false, screenShake: 1, showTutorials: true, autoAdvance: false,
 };
 export const SETTINGS_KEY = 'aots3.cell.settings.v1';
 
@@ -30,8 +33,11 @@ export interface DialogueView {
   actor: string;
   color: string;
   text: string;
-  mood?: string;
+  mood?: Mood;
+  monogram?: string;
 }
+/** one spoken line kept for the conversation log */
+export type DialogueLine = Pick<DialogueView, 'id' | 'name' | 'color' | 'text' | 'mood'>;
 export interface ChoiceView {
   id: number;
   prompt: string;
@@ -144,6 +150,9 @@ export interface GuardCue {
   slot: number;
   hitIndex: number;
   hits: number;
+  /** half-widths of the timing windows, including any accessory bonus */
+  goodMs: number;
+  perfectMs: number;
 }
 
 export interface BattleView {
@@ -195,6 +204,8 @@ export interface UISnapshot {
   /** a script is running: world input is blocked and menus cannot open */
   scriptActive: boolean;
   dialogue: DialogueView | null;
+  /** the most recent lines, oldest first */
+  history: DialogueLine[];
   choice: ChoiceView | null;
   card: CardView | null;
   caption: string | null;
@@ -244,7 +255,9 @@ export interface SessionApi {
   resolveConfirm(v: boolean): void;
   /* dialogue */
   advanceDialogue(): void;
+  /** skip the rest of the current conversation or cutscene */
   skipDialogue(): void;
+  dismissCard(): void;
   chooseOption(i: number): void;
   /* settings */
   updateSettings(p: Partial<Settings>): void;
@@ -297,14 +310,40 @@ export class Store<T> {
 
 export function emptySnapshot(): UISnapshot {
   return {
-    version: 0, screen: 'boot', overlay: null, scriptActive: false, dialogue: null, choice: null, card: null, caption: null, toasts: [], settings: { ...DEFAULT_SETTINGS },
+    version: 0, screen: 'boot', overlay: null, scriptActive: false, dialogue: null, history: [], choice: null, card: null, caption: null, toasts: [], settings: { ...DEFAULT_SETTINGS },
     battle: null, rewards: null, confirm: null, shop: null, travel: null, defeat: null, hudMap: '', hudObjective: { text: '', where: '' }, worldMap: null, minimapOpen: true, hasSave: false, slots: [], game: null,
     assetsReady: false, loading: false, fullscreen: false, prompt: null, note: null,
   };
 }
 
 export const uiStore = new Store<UISnapshot>(emptySnapshot());
-export const useUI = (): UISnapshot => useSyncExternalStore(uiStore.subscribe, uiStore.get, uiStore.get);
+
+export function shallowEqual<T>(a: T, b: T): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false;
+  const keys = Object.keys(a) as (keyof T)[];
+  return keys.length === Object.keys(b).length && keys.every((k) => Object.is(a[k], b[k]));
+}
+
+/** Subscribe to a derived slice: the component re-renders only when the selected value changes. */
+export function useSelect<T>(selector: (s: UISnapshot) => T, equal: (a: T, b: T) => boolean = Object.is): T {
+  const cache = useRef<{ snap: UISnapshot; selector: (s: UISnapshot) => T; value: T } | null>(null);
+  const read = (): T => {
+    const snap = uiStore.get();
+    const c = cache.current;
+    if (c && c.snap === snap && c.selector === selector) return c.value;
+    const next = selector(snap);
+    const value = c && equal(c.value, next) ? c.value : next;
+    cache.current = { snap, selector, value };
+    return value;
+  };
+  return useSyncExternalStore(uiStore.subscribe, read, read);
+}
+
+/** `usePick('game', 'overlay')` subscribes to exactly those snapshot fields. */
+export function usePick<K extends keyof UISnapshot>(...keys: K[]): Pick<UISnapshot, K> {
+  return useSelect((s) => Object.fromEntries(keys.map((k) => [k, s[k]])) as unknown as Pick<UISnapshot, K>, shallowEqual);
+}
 
 /** set by Session at startup so components can import a stable handle */
 export let api: SessionApi = new Proxy({} as SessionApi, {

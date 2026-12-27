@@ -1,13 +1,13 @@
 import Phaser from 'phaser';
 import { CUTSCENES } from '../data/cutscenes';
 import { HEROES } from '../data/heroes';
+import { SHOPS } from '../data/items';
 import { MAPS } from '../data/maps';
 import { speakerOf } from '../data/speakers';
 import { Battle, type BattleSetup } from '../engine/combat/engine';
 import { BattleDirector, type DirectorHost } from '../engine/combat/director';
 import { audio } from '../engine/audio';
-import type { AmbientKey } from '../engine/audio/types';
-import { heroActorId } from '../engine/assets';
+import type { AmbientKey, MusicKey, SfxKey } from '../engine/audio/types';
 import { BattleScene } from '../engine/scenes/BattleScene';
 import { CutsceneScene } from '../engine/scenes/CutsceneScene';
 import { WorldScene } from '../engine/scenes/WorldScene';
@@ -20,6 +20,7 @@ import { input } from '../systems/input';
 import * as P from '../systems/progression';
 import { SaveManager, type SlotId, type StorageLike } from '../systems/save';
 import type { BattleAction, HeroId, StageDef } from '../types';
+import type { Mood } from '../types/script';
 import { GameController, type BattleKind, type ControllerHost } from './controller';
 import {
   DEFAULT_SETTINGS, SETTINGS_KEY, bindApi, uiStore, type BattleView, type Overlay, type SessionApi, type Settings, type UISnapshot, type WorldMapPosition,
@@ -51,6 +52,7 @@ function safeStorage(): StorageLike {
 
 let toastId = 1;
 let dlgId = 1;
+const HISTORY_LINES = 80;
 const TUTORIALS_KEY = 'aots3.cell.tutorials.v1';
 
 export class Session implements SessionApi, ControllerHost {
@@ -68,6 +70,7 @@ export class Session implements SessionApi, ControllerHost {
   private shopResolve: (() => void) | null = null;
   private travelResolve: ((i: number | null) => void) | null = null;
   private saveResolve: (() => void) | null = null;
+  private creditsResolve: (() => void) | null = null;
   private rewardsResolve: (() => void) | null = null;
   private defeatResolve: ((c: 'retry' | 'load') => void) | null = null;
   private tutorialResolve: (() => void) | null = null;
@@ -121,6 +124,8 @@ export class Session implements SessionApi, ControllerHost {
       disableContextMenu: true,
     });
     this.world = world;
+    // polled from the game loop, not the field scene, so a gamepad also works on the title, in battle and in cutscenes
+    this.game.events.on(Phaser.Core.Events.STEP, () => input.pollPad(performance.now()));
     await new Promise<void>((res) => this.game.events.once(Phaser.Core.Events.READY, () => res()));
     for (let i = 0; i < 100 && !world.sys?.isActive(); i++) await new Promise((r) => setTimeout(r, 30));
     this.game.scene.stop('Battle');
@@ -166,7 +171,7 @@ export class Session implements SessionApi, ControllerHost {
       submit: (a: BattleAction) => this.battleSubmit(a),
       settings: (p: Partial<Settings>) => this.updateSettings(p),
       save: (slot: 0 | 1 | 2) => this.saveSlot(slot),
-      cutDebug: () => ({ ...(this.game.scene.getScene('Cutscene') as CutsceneScene).debug, ...(this.game.scene.getScene('Cutscene') as CutsceneScene).clockInfo() }),
+      cutDebug: () => ({ ...this.cutsceneScene().debug, ...this.cutsceneScene().clockInfo() }),
       fps: () => Math.round(this.game.loop.actualFps),
       /** e2e: run a chain of dialogue lines through the real say()/advance path */
       testDialogue: async (lines: string[]) => {
@@ -189,12 +194,14 @@ export class Session implements SessionApi, ControllerHost {
         s.sfx = clamp01(s.sfx);
         s.screenShake = clamp01(s.screenShake);
         if (![1, 1.5, 2].includes(s.battleSpeed)) s.battleSpeed = 1;
+        if (!['slow', 'normal', 'fast', 'instant'].includes(s.textSpeed)) s.textSpeed = 'normal';
+        if (!['standard', 'relaxed', 'assist'].includes(s.guardMode)) s.guardMode = 'standard';
         return s;
       }
     } catch {
       /* corrupt settings fall back to defaults */
     }
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
   }
   updateSettings(p: Partial<Settings>) {
     const s = { ...uiStore.get().settings, ...p };
@@ -221,18 +228,19 @@ export class Session implements SessionApi, ControllerHost {
   }
   ui(sound: 'move' | 'confirm' | 'cancel' | 'error') {
     audio.unlock();
-    audio.sfx(`ui-${sound}` as never);
+    audio.sfx(`ui-${sound}` as const);
   }
 
   /* ------------------------------------------------------------------ lifecycle */
-  private async begin(state: GameState, fromLoad: boolean) {
+  private async begin(state: GameState) {
     this.state = state;
     this.restoreTutorials(state);
     validateParty(state);
     this.sim = new WorldSim(state);
     this.sim.encountersEnabled = this.encountersEnabled;
     this.controller = new GameController(state, this.sim, this);
-    uiStore.patch({ game: state, overlay: null, dialogue: null, choice: null, card: null, caption: null, rewards: null, battle: null, scriptActive: false, screen: 'world', loading: true });
+    this.skipRun = false;
+    uiStore.patch({ game: state, overlay: null, dialogue: null, history: [], choice: null, card: null, caption: null, rewards: null, battle: null, scriptActive: false, screen: 'world', loading: true });
     this.game.scene.wake('World');
     this.world.bridge = {
       sim: this.sim,
@@ -243,20 +251,12 @@ export class Session implements SessionApi, ControllerHost {
         if (uiStore.get().prompt !== t) uiStore.patch({ prompt: t });
       },
       tick: (dt) => {
-        input.pollPad(performance.now());
         if (this.state && uiStore.get().screen === 'world') this.state.stats.playMs += dt;
         if (this.sim && uiStore.get().screen === 'world') {
           this.minimapClock += dt;
           if (this.minimapClock >= 100) {
             this.minimapClock %= 100;
-            const cam = this.world.cameras.main;
-            const pos: WorldMapPosition = {
-              mapId: this.sim.map.id,
-              x: this.sim.px,
-              y: this.sim.py,
-              facing: this.sim.facing,
-              viewport: { x: cam.scrollX / 32, y: cam.scrollY / 32, w: cam.width / cam.zoom / 32, h: cam.height / cam.zoom / 32 },
-            };
+            const pos = this.mapPosition(this.sim);
             const prev = uiStore.get().worldMap;
             if (!prev || prev.mapId !== pos.mapId || Math.abs(prev.x - pos.x) > 2 || Math.abs(prev.y - pos.y) > 2 || prev.facing !== pos.facing || Math.abs(prev.viewport.x - pos.viewport.x) > 0.2 || Math.abs(prev.viewport.y - pos.viewport.y) > 0.2) uiStore.patch({ worldMap: pos });
           }
@@ -265,14 +265,19 @@ export class Session implements SessionApi, ControllerHost {
     };
     try {
       await this.world.loadMap(state, this.sim);
-      audio.playMusic(MAPS[state.mapId].music as never);
-      audio.playAmbient(ambientForMap(state.mapId));
+      this.playMapAudio();
       this.stateChanged();
       await new Promise<void>((r) => requestAnimationFrame(() => r()));
     } finally {
       uiStore.patch({ loading: false });
     }
-    void fromLoad;
+  }
+  private mapPosition(sim: WorldSim): WorldMapPosition {
+    const cam = this.world.cameras.main;
+    return {
+      mapId: sim.map.id, x: sim.px, y: sim.py, facing: sim.facing,
+      viewport: { x: cam.scrollX / 32, y: cam.scrollY / 32, w: cam.width / cam.zoom / 32, h: cam.height / cam.zoom / 32 },
+    };
   }
   private worldBlocked(): boolean {
     const u = uiStore.get();
@@ -283,11 +288,11 @@ export class Session implements SessionApi, ControllerHost {
     audio.unlock();
     this.tutorialsSeen.clear();
     try { this.store.removeItem(TUTORIALS_KEY); } catch { /* storage may be unavailable */ }
-    void this.begin(newGameState(difficulty), false);
+    void this.begin(newGameState(difficulty));
   }
   continueGame() {
     const l = this.saves.latest();
-    if (l) void this.begin(l.state, true);
+    if (l) void this.begin(l.state);
   }
   loadSlot(slot: SlotId): boolean {
     const r = this.saves.load(slot);
@@ -297,7 +302,7 @@ export class Session implements SessionApi, ControllerHost {
     }
     if (r.info.status === 'recovered') this.toast('The save was damaged; the backup copy was restored.');
     audio.unlock();
-    void this.begin(r.state, true);
+    void this.begin(r.state);
     return true;
   }
   saveSlot(slot: SlotId) {
@@ -335,8 +340,10 @@ export class Session implements SessionApi, ControllerHost {
     this.state = null;
     this.sim = null;
     this.controller = null;
+    this.scriptEnd();
     this.refreshSlots();
-    uiStore.patch({ screen: 'title', overlay: null, game: null, dialogue: null, choice: null, battle: null });
+    uiStore.patch({ screen: 'title', overlay: null, game: null, dialogue: null, history: [], choice: null, card: null, caption: null, battle: null, prompt: null, worldMap: null });
+    audio.playAmbient(null);
     audio.playMusic('title');
   }
   refreshSlots() {
@@ -360,10 +367,14 @@ export class Session implements SessionApi, ControllerHost {
   closeOverlay() {
     const o = uiStore.get().overlay;
     uiStore.patch({ overlay: null });
-    if (o === 'save' && this.saveResolve) {
+    if (o === 'save') {
       const r = this.saveResolve;
       this.saveResolve = null;
-      r();
+      r?.();
+    } else if (o === 'credits') {
+      const r = this.creditsResolve;
+      this.creditsResolve = null;
+      r?.();
     }
   }
   confirm(title: string, body: string, yes = 'Yes', no = 'No'): Promise<boolean> {
@@ -381,13 +392,19 @@ export class Session implements SessionApi, ControllerHost {
   }
 
   /* ------------------------------------------------------------------ dialogue (ScriptHost) */
-  say(who: string, text: string, mood?: string): Promise<void> {
+  say(who: string, text: string, mood?: Mood): Promise<void> {
     this.scriptBegin();
     const sp = speakerOf(who);
-    if (this.skipRun) return Promise.resolve();
+    const id = dlgId++;
+    // skipped lines still reach the log, so nothing a player skips is lost
+    const history = [...uiStore.get().history, { id, name: sp.name, color: sp.color, text, mood }].slice(-HISTORY_LINES);
+    if (this.skipRun) {
+      uiStore.patch({ history });
+      return Promise.resolve();
+    }
     return new Promise((res) => {
       this.dialogueResolve = () => res();
-      uiStore.patch({ dialogue: { id: dlgId++, who, name: sp.name, actor: sp.actor, color: sp.color, text, mood } });
+      uiStore.patch({ history, dialogue: { id, who, name: sp.name, actor: sp.actor, color: sp.color, text, mood, monogram: sp.monogram } });
     });
   }
   advanceDialogue() {
@@ -404,17 +421,23 @@ export class Session implements SessionApi, ControllerHost {
   }
   skipDialogue() {
     this.skipRun = true;
+    if (uiStore.get().screen === 'cutscene') this.cutsceneScene().skipNow();
+    this.dismissCard();
     this.advanceDialogue();
   }
   card(text: string, sub?: string): Promise<void> {
     this.scriptBegin();
     return new Promise((res) => {
+      const id = dlgId++;
       this.cardResolve = res;
-      uiStore.patch({ card: { id: dlgId++, text, sub } });
-      setTimeout(() => this.endCard(), this.skipRun ? 50 : 2600);
+      uiStore.patch({ card: { id, text, sub } });
+      setTimeout(() => {
+        if (uiStore.get().card?.id === id) this.dismissCard();
+      }, this.skipRun ? 50 : 3200);
     });
   }
-  private endCard() {
+  dismissCard() {
+    if (!uiStore.get().card) return;
     const r = this.cardResolve;
     this.cardResolve = null;
     uiStore.patch({ card: null });
@@ -448,27 +471,51 @@ export class Session implements SessionApi, ControllerHost {
     const def = CUTSCENES[id];
     if (!def) return;
     this.scriptBegin();
+    this.skipRun = false;
     audio.playAmbient(null);
     this.game.scene.sleep('World');
     uiStore.patch({ screen: 'cutscene' });
     this.game.scene.start('Cutscene');
-    const scene = this.game.scene.getScene('Cutscene') as CutsceneScene;
+    const scene = this.cutsceneScene();
     await this.sceneReady(() => scene.isReady);
     await scene.play(def, {
-      say: (w, t) => this.say(w, t),
+      say: (w, t, m) => this.say(w, t, m),
       card: (t, s) => this.card(t, s),
       caption: (t) => uiStore.patch({ caption: t }),
-      music: (k) => audio.playMusic(k as never),
       reducedMotion: () => uiStore.get().settings.reducedMotion,
       skip: () => this.skipRun,
     });
+    this.skipRun = false;
+    this.returnToWorld();
+  }
+  private cutsceneScene(): CutsceneScene {
+    return this.game.scene.getScene('Cutscene') as CutsceneScene;
+  }
+  /** leave any battle or cutscene scene and bring the field, its music and its HUD back */
+  private returnToWorld() {
+    this.director = null;
+    this.battleScene = null;
+    this.game.scene.stop('Battle');
     this.game.scene.stop('Cutscene');
     this.game.scene.wake('World');
-    uiStore.patch({ screen: 'world', caption: null });
-    if (this.state) {
-      audio.playMusic(MAPS[this.state.mapId].music as never);
-      audio.playAmbient(ambientForMap(this.state.mapId));
-    }
+    uiStore.patch({ screen: 'world', battle: null, caption: null });
+    this.playMapAudio();
+  }
+  private playMapAudio() {
+    if (!this.state) return;
+    audio.playMusic(MAPS[this.state.mapId].music);
+    audio.playAmbient(ambientForMap(this.state.mapId));
+  }
+  credits(): Promise<void> {
+    this.scriptBegin();
+    audio.playMusic('credits');
+    return new Promise((res) => {
+      this.creditsResolve = () => {
+        this.playMapAudio();
+        res();
+      };
+      uiStore.patch({ overlay: 'credits' });
+    });
   }
 
   private async sceneReady(ok: () => boolean): Promise<void> {
@@ -491,16 +538,16 @@ export class Session implements SessionApi, ControllerHost {
     if (!uiStore.get().settings.reducedMotion) cam.fadeIn(260, 0, 0, 0);
     else cam.resetFX();
     audio.sfx('door');
-    audio.playMusic(MAPS[map].music as never);
+    audio.playMusic(MAPS[map].music);
     audio.playAmbient(ambientForMap(map));
     this.stateChanged();
   }
-  music(key: string) {
-    audio.playMusic(key as never);
+  music(key: MusicKey) {
+    audio.playMusic(key);
     if (this.state) audio.playAmbient(ambientForMap(this.state.mapId));
   }
-  sfx(key: string) {
-    audio.sfx(key as never);
+  sfx(key: SfxKey) {
+    audio.sfx(key);
   }
   toast(text: string) {
     const id = toastId++;
@@ -538,6 +585,8 @@ export class Session implements SessionApi, ControllerHost {
     } catch (e) {
       console.error(e);
       this.toast('Something went wrong; the event was cancelled.');
+      uiStore.patch({ dialogue: null, choice: null, card: null, overlay: null });
+      if (uiStore.get().screen !== 'world') this.returnToWorld();
     } finally {
       this.scriptEnd();
       this.stateChanged();
@@ -553,15 +602,7 @@ export class Session implements SessionApi, ControllerHost {
     if (!s) return;
     void this.world.refreshLeader(s);
     const obj = this.controller?.objective() ?? { text: '', where: '' };
-    const cam = this.world.cameras.main;
-    const worldMap: WorldMapPosition = {
-      mapId: s.mapId,
-      x: this.sim?.px ?? s.x,
-      y: this.sim?.py ?? s.y,
-      facing: this.sim?.facing ?? s.facing,
-      viewport: { x: cam.scrollX / 32, y: cam.scrollY / 32, w: cam.width / cam.zoom / 32, h: cam.height / cam.zoom / 32 },
-    };
-    uiStore.patch({ game: { ...s }, hudMap: MAPS[s.mapId]?.name ?? '', hudObjective: obj, worldMap });
+    uiStore.patch({ game: { ...s }, hudMap: MAPS[s.mapId]?.name ?? '', hudObjective: obj, worldMap: this.sim ? this.mapPosition(this.sim) : null });
   }
 
   private restoreTutorials(state: GameState) {
@@ -604,6 +645,14 @@ export class Session implements SessionApi, ControllerHost {
         return true;
       }
       return false;
+    }
+    if (u.card && (a === 'confirm' || a === 'back')) {
+      this.dismissCard();
+      return true;
+    }
+    if (u.screen === 'cutscene' && !u.dialogue && a === 'skip') {
+      this.skipDialogue();
+      return true;
     }
     if (u.dialogue && a === 'confirm') {
       this.advanceDialogue();
@@ -672,8 +721,7 @@ export class Session implements SessionApi, ControllerHost {
       s.difficulty = d;
     });
   }
-  async openShop(shopId: string): Promise<void> {
-    const { SHOPS } = await import('../data/items');
+  openShop(shopId: string): Promise<void> {
     return new Promise((res) => {
       this.shopResolve = res;
       uiStore.patch({ overlay: 'shop', shop: { shopId, name: SHOPS[shopId]?.name ?? 'Shop' } });
@@ -707,11 +755,10 @@ export class Session implements SessionApi, ControllerHost {
 
   /* ------------------------------------------------------------------ battles */
   async fight(setup: BattleSetup, stage: StageDef, kind: BattleKind): Promise<Battle> {
-    const state = this.state!;
     const battle = new Battle(setup);
-    if (this.encountersEnabled === false && kind === 'random') void 0;
     this.scriptBegin();
-    audio.playMusic((stage.music || 'battle') as never);
+    this.skipRun = false;
+    audio.playMusic(stage.music || 'battle');
     audio.playAmbient(null);
     audio.sfx('boss-in');
     this.game.scene.sleep('World');
@@ -736,15 +783,7 @@ export class Session implements SessionApi, ControllerHost {
     this.director = dir;
     await dir.run();
     await scene.clock.wait(900);
-    this.director = null;
-    this.battleScene = null;
-    this.game.scene.stop('Battle');
-    this.game.scene.wake('World');
-    uiStore.patch({ screen: 'world', battle: null });
-    if (this.state) {
-      audio.playMusic(MAPS[state.mapId].music as never);
-      audio.playAmbient(ambientForMap(state.mapId));
-    }
+    this.returnToWorld();
     return battle;
   }
 
@@ -819,4 +858,3 @@ export class Session implements SessionApi, ControllerHost {
 
 const clamp01 = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0);
 export type { UISnapshot, ControllerHost };
-void heroActorId;

@@ -3,7 +3,7 @@ import { ITEMS } from '../data/items';
 import type { GameState } from './gameState';
 import { addItem, grantXp, itemCount, removeItem } from './progression';
 import { availableHeroes } from './gameState';
-import { HERO_IDS } from '../types';
+
 import { BEAT_INDEX } from '../data/story';
 
 export type QuestStatus = 'locked' | 'available' | 'active' | 'done' | 'missed';
@@ -103,4 +103,4 @@ export function questsClosingBefore(s: GameState, beatId: string): { id: string;
 export function allQuestIds(): string[] {
   return QUESTS.map((q) => q.id);
 }
-void HERO_IDS;
+

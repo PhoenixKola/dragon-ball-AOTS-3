@@ -46,17 +46,19 @@
    "postgame_unlocked"
   ],
   "stats": {
-   "playMs": 353096.4033333361,
-   "battlesWon": 34,
+   "playMs": 903518.6499999975,
+   "battlesWon": 42,
    "battlesLost": 0,
-   "randomBattles": 5,
-   "turns": 571,
-   "perfectGuards": 208,
-   "goodGuards": 32,
-   "rageArts": 18,
-   "stepsTaken": 1372,
-   "itemsUsed": 2
-  }
+   "randomBattles": 13,
+   "turns": 693,
+   "perfectGuards": 144,
+   "goodGuards": 33,
+   "rageArts": 15,
+   "stepsTaken": 2530,
+   "itemsUsed": 5
+  },
+  "postgame": {},
+  "cutscenes": []
  },
  "beatLog": [
   {
@@ -70,7 +72,7 @@
     "krillin": 7,
     "tien": 7
    },
-   "t": 31
+   "t": 49
   },
   {
    "beat": 1,
@@ -83,7 +85,7 @@
     "krillin": 7,
     "tien": 7
    },
-   "t": 73
+   "t": 158
   },
   {
    "beat": 2,
@@ -96,7 +98,7 @@
     "krillin": 7,
     "tien": 7
    },
-   "t": 110
+   "t": 204
   },
   {
    "beat": 3,
@@ -104,121 +106,95 @@
     "goku": 11,
     "gohan": 9,
     "vegeta": 11,
-    "piccolo": 9,
+    "piccolo": 10,
     "trunks": 11,
     "krillin": 8,
     "tien": 8
    },
-   "t": 142
+   "t": 255
   },
   {
    "beat": 4,
    "levels": {
-    "goku": 11,
-    "gohan": 9,
+    "goku": 12,
+    "gohan": 11,
     "vegeta": 11,
-    "piccolo": 10,
-    "trunks": 12,
-    "krillin": 8,
-    "tien": 8
-   },
-   "t": 177
-  },
-  {
-   "beat": 5,
-   "levels": {
-    "goku": 11,
-    "gohan": 10,
-    "vegeta": 11,
-    "piccolo": 10,
+    "piccolo": 11,
     "trunks": 12,
     "krillin": 9,
     "tien": 9
    },
-   "t": 200
+   "t": 547
   },
   {
-   "beat": 6,
+   "beat": 5,
    "levels": {
     "goku": 12,
-    "gohan": 10,
-    "vegeta": 12,
-    "piccolo": 11,
+    "gohan": 11,
+    "vegeta": 11,
+    "piccolo": 12,
     "trunks": 12,
     "krillin": 10,
     "tien": 10
    },
-   "t": 249
+   "t": 591
+  },
+  {
+   "beat": 6,
+   "levels": {
+    "goku": 13,
+    "gohan": 12,
+    "vegeta": 12,
+    "piccolo": 12,
+    "trunks": 13,
+    "krillin": 11,
+    "tien": 11
+   },
+   "t": 701
   },
   {
    "beat": 7,
    "levels": {
-    "goku": 12,
-    "gohan": 11,
+    "goku": 14,
+    "gohan": 13,
     "vegeta": 13,
-    "piccolo": 11,
-    "trunks": 13,
-    "krillin": 10,
-    "tien": 10
+    "piccolo": 13,
+    "trunks": 14,
+    "krillin": 12,
+    "tien": 12
    },
-   "t": 321
+   "t": 976
   },
   {
    "beat": 8,
    "levels": {
-    "goku": 13,
-    "gohan": 12,
-    "vegeta": 13,
-    "piccolo": 12,
+    "goku": 14,
+    "gohan": 13,
+    "vegeta": 14,
+    "piccolo": 13,
     "trunks": 14,
-    "krillin": 11,
-    "tien": 11
+    "krillin": 12,
+    "tien": 12
    },
-   "t": 357
+   "t": 1018
   },
   {
    "beat": 9,
    "levels": {
-    "goku": 13,
-    "gohan": 13,
+    "goku": 14,
+    "gohan": 14,
     "vegeta": 14,
-    "piccolo": 12,
-    "trunks": 14,
-    "krillin": 11,
-    "tien": 11
+    "piccolo": 14,
+    "trunks": 15,
+    "krillin": 12,
+    "tien": 12
    },
-   "t": 374
+   "t": 1054
   },
   {
    "beat": 10,
    "levels": {
-    "goku": 14,
-    "gohan": 13,
-    "vegeta": 14,
-    "piccolo": 13,
-    "trunks": 15,
-    "krillin": 12,
-    "tien": 12
-   },
-   "t": 407
-  },
-  {
-   "beat": 11,
-   "levels": {
-    "goku": 14,
-    "gohan": 13,
-    "vegeta": 14,
-    "piccolo": 13,
-    "trunks": 15,
-    "krillin": 12,
-    "tien": 12
-   },
-   "t": 490
-  },
-  {
-   "beat": 12,
-   "levels": {
-    "goku": 14,
+    "goku": 15,
     "gohan": 14,
     "vegeta": 15,
     "piccolo": 14,
@@ -226,88 +202,101 @@
     "krillin": 13,
     "tien": 13
    },
-   "t": 536
+   "t": 1099
+  },
+  {
+   "beat": 11,
+   "levels": {
+    "goku": 15,
+    "gohan": 14,
+    "vegeta": 15,
+    "piccolo": 14,
+    "trunks": 15,
+    "krillin": 13,
+    "tien": 13
+   },
+   "t": 1220
+  },
+  {
+   "beat": 12,
+   "levels": {
+    "goku": 15,
+    "gohan": 15,
+    "vegeta": 15,
+    "piccolo": 15,
+    "trunks": 16,
+    "krillin": 13,
+    "tien": 13
+   },
+   "t": 1292
   },
   {
    "beat": 13,
    "levels": {
     "goku": 15,
     "gohan": 15,
-    "vegeta": 15,
-    "piccolo": 14,
-    "trunks": 16,
-    "krillin": 13,
-    "tien": 13
-   },
-   "t": 562
-  },
-  {
-   "beat": 14,
-   "levels": {
-    "goku": 15,
-    "gohan": 15,
     "vegeta": 16,
     "piccolo": 15,
     "trunks": 16,
     "krillin": 14,
     "tien": 14
    },
-   "t": 590
+   "t": 1349
+  },
+  {
+   "beat": 14,
+   "levels": {
+    "goku": 16,
+    "gohan": 16,
+    "vegeta": 16,
+    "piccolo": 16,
+    "trunks": 17,
+    "krillin": 14,
+    "tien": 14
+   },
+   "t": 1436
   },
   {
    "beat": 15,
    "levels": {
     "goku": 16,
     "gohan": 16,
-    "vegeta": 16,
-    "piccolo": 15,
+    "vegeta": 17,
+    "piccolo": 16,
     "trunks": 17,
-    "krillin": 14,
-    "tien": 14
+    "krillin": 15,
+    "tien": 15
    },
-   "t": 628
+   "t": 1481
   },
   {
    "beat": 16,
    "levels": {
-    "goku": 16,
-    "gohan": 16,
+    "goku": 17,
+    "gohan": 17,
     "vegeta": 17,
-    "piccolo": 16,
+    "piccolo": 17,
     "trunks": 17,
     "krillin": 15,
     "tien": 15
    },
-   "t": 652
+   "t": 1531
   },
   {
    "beat": 17,
    "levels": {
-    "goku": 16,
-    "gohan": 17,
-    "vegeta": 17,
-    "piccolo": 16,
-    "trunks": 18,
-    "krillin": 15,
-    "tien": 15
-   },
-   "t": 680
-  },
-  {
-   "beat": 18,
-   "levels": {
     "goku": 17,
-    "gohan": 18,
-    "vegeta": 19,
+    "gohan": 17,
+    "vegeta": 18,
     "piccolo": 17,
-    "trunks": 19,
+    "trunks": 18,
     "krillin": 16,
     "tien": 16
    },
-   "t": 745
+   "t": 1592
   },
   {
-   "beat": 21,
+   "beat": 18,
    "levels": {
     "goku": 18,
     "gohan": 18,
@@ -317,7 +306,20 @@
     "krillin": 17,
     "tien": 17
    },
-   "t": 796
+   "t": 1725
+  },
+  {
+   "beat": 21,
+   "levels": {
+    "goku": 19,
+    "gohan": 19,
+    "vegeta": 19,
+    "piccolo": 18,
+    "trunks": 19,
+    "krillin": 17,
+    "tien": 17
+   },
+   "t": 1794
   },
   {
    "beat": 22,
@@ -325,132 +327,197 @@
     "goku": 19,
     "gohan": 19,
     "vegeta": 20,
-    "piccolo": 18,
+    "piccolo": 19,
     "trunks": 20,
-    "krillin": 17,
-    "tien": 17
+    "krillin": 18,
+    "tien": 18
    },
-   "t": 887
-  },
-  {
-   "beat": 23,
-   "levels": {
-    "goku": 22,
-    "gohan": 23,
-    "vegeta": 22,
-    "piccolo": 21,
-    "trunks": 23,
-    "krillin": 21,
-    "tien": 21
-   },
-   "t": 1133
+   "t": 1907
   }
  ],
  "errors": [],
  "externalRequests": [],
- "minutes": 18.901333333333334,
+ "minutes": 40.01813333333333,
  "log": [
-  "[4s] raf frames in 300ms: 13 hidden=false",
+  "[4s] raf frames in 300ms: 19 hidden=false",
   "[4s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[31s] beat 0 done -> now 1 (completed 1) map=landing_future battles=1",
-  "[32s] raf frames in 300ms: 18 hidden=false",
-  "[32s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[62s] raf frames in 300ms: 16 hidden=false",
-  "[62s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":16,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[73s] beat 1 done -> now 2 (completed 2) map=capsule_corp battles=2",
-  "[92s] raf frames in 300ms: 11 hidden=false",
-  "[92s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[110s] beat 2 done -> now 3 (completed 3) map=south_city battles=3",
-  "[123s] raf frames in 300ms: 12 hidden=false",
-  "[123s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[142s] beat 3 done -> now 4 (completed 4) map=rocky_outskirts battles=4",
-  "[153s] raf frames in 300ms: 12 hidden=false",
-  "[153s] diag {\"screen\":\"world\",\"overlay\":\"rewards\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[177s] beat 4 done -> now 5 (completed 5) map=rocky_outskirts battles=6",
-  "[183s] raf frames in 300ms: 15 hidden=false",
-  "[183s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[200s] beat 5 done -> now 6 (completed 6) map=rocky_outskirts battles=7",
-  "[213s] raf frames in 300ms: 13 hidden=false",
-  "[213s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[243s] raf frames in 300ms: 15 hidden=false",
-  "[243s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":9,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[249s] beat 6 done -> now 7 (completed 7) map=mountain_lab battles=8",
-  "[277s] raf frames in 300ms: 12 hidden=false",
-  "[277s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[307s] raf frames in 300ms: 12 hidden=false",
-  "[307s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[321s] beat 7 done -> now 8 (completed 8) map=lab_inner battles=10",
-  "[337s] raf frames in 300ms: 12 hidden=false",
-  "[337s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[357s] beat 8 done -> now 9 (completed 9) map=lab_inner battles=12",
-  "[368s] raf frames in 300ms: 13 hidden=false",
-  "[368s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[374s] beat 9 done -> now 10 (completed 10) map=capsule_corp battles=13",
-  "[398s] raf frames in 300ms: 14 hidden=false",
-  "[398s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[407s] beat 10 done -> now 11 (completed 11) map=gingertown battles=14",
-  "[428s] raf frames in 300ms: 15 hidden=false",
-  "[428s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":6,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[461s] raf frames in 300ms: 14 hidden=false",
-  "[461s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[490s] beat 11 done -> now 12 (completed 12) map=lookout battles=15",
-  "[491s] raf frames in 300ms: 13 hidden=false",
-  "[491s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[521s] raf frames in 300ms: 15 hidden=false",
-  "[521s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":13,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[536s] beat 12 done -> now 13 (completed 13) map=gingertown battles=16",
-  "[551s] raf frames in 300ms: 14 hidden=false",
-  "[551s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":4,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[562s] beat 13 done -> now 14 (completed 14) map=gingertown battles=17",
-  "[581s] raf frames in 300ms: 16 hidden=false",
-  "[581s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":5,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[590s] beat 14 done -> now 15 (completed 15) map=android_island battles=18",
-  "[611s] raf frames in 300ms: 16 hidden=false",
-  "[611s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":4,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[628s] beat 15 done -> now 16 (completed 16) map=android_island battles=20",
-  "[641s] raf frames in 300ms: 12 hidden=false",
-  "[641s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[652s] beat 16 done -> now 17 (completed 17) map=capsule_corp battles=21",
-  "[671s] raf frames in 300ms: 13 hidden=false",
-  "[671s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[680s] beat 17 done -> now 18 (completed 18) map=time_chamber battles=22",
-  "[701s] raf frames in 300ms: 14 hidden=false",
-  "[701s] diag {\"screen\":\"battle\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[732s] raf frames in 300ms: 15 hidden=false",
-  "[732s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"ended\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[745s] beat 18 done -> now 21 (completed 21) map=capsule_corp battles=25",
-  "[762s] raf frames in 300ms: 13 hidden=false",
-  "[762s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[792s] raf frames in 300ms: 8 hidden=false",
-  "[792s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"guard\",\"round\":9,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":true,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[796s] beat 21 done -> now 22 (completed 22) map=time_chamber battles=26",
-  "[823s] raf frames in 300ms: 9 hidden=false",
-  "[823s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[853s] raf frames in 300ms: 9 hidden=false",
-  "[853s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[883s] raf frames in 300ms: 13 hidden=false",
-  "[883s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":5,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[887s] beat 22 done -> now 23 (completed 23) map=capsule_corp battles=27",
-  "[914s] raf frames in 300ms: 7 hidden=false",
-  "[914s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[945s] raf frames in 300ms: 10 hidden=false",
-  "[945s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
-  "[976s] raf frames in 300ms: 9 hidden=false",
-  "[976s] diag {\"screen\":\"world\",\"overlay\":\"rewards\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[1006s] raf frames in 300ms: 10 hidden=false",
-  "[1006s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[1036s] raf frames in 300ms: 11 hidden=false",
-  "[1036s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[1066s] raf frames in 300ms: 11 hidden=false",
-  "[1066s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":11,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[1096s] raf frames in 300ms: 7 hidden=false",
-  "[1096s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
-  "[1130s] raf frames in 300ms: 11 hidden=false",
-  "[1130s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"trunks_departure\",\"step\":4,\"kind\":\"say\",\"now\":403.2100000001723,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":30.04096989711913}}",
-  "[1133s] beat 23 done -> now 30 (completed 30) map=capsule_corp battles=34",
-  "[1134s] STORY COMPLETE",
-  "[1134s] FINAL {\"beat\":30,\"completed\":30,\"flags\":[\"p01_done\",\"p01_cleared\",\"trunks_ssj_unlocked\",\"warning_delivered\",\"medicine_received\",\"three_years_training\",\"goku_ssj_unlocked\",\"goku_sick\",\"android19_sighted\",\"android19_defeated\",\"vegeta_ssj_unlocked\",\"gero_fled\",\"lab_door_open\",\"lab_security_down\",\"androids_awakened\",\"android18_seen\",\"cell_imperfect_seen\",\"piccolo_kami_merged\",\"cell_named\",\"gingertown_evacuated\",\"piccolo_vs_17\",\"android16_met\",\"cell_absorbed_17\",\"vegeta_ascended_unlocked\",\"trunks_ultra_unlocked\",\"vegeta_vs_semi\",\"cell_perfect\",\"cell_games_announced\",\"gohan_ssj_unlocked\",\"goku_recovered\",\"teamwork_exam_done\",\"ponr_accepted\",\"games_started\",\"android16_destroyed\",\"gohan_ssj2_unlocked\",\"goku_sacrifice\",\"cell_super_perfect\",\"cell_final_defeated\",\"credits_seen\",\"postgame_unlocked\"],\"stats\":{\"playMs\":353096.4033333361,\"battlesWon\":34,\"battlesLost\":0,\"randomBattles\":5,\"turns\":571,\"perfectGuards\":208,\"goodGuards\":32,\"rageArts\":18,\"stepsTaken\":1372,\"itemsUsed\":2}}",
-  "[1134s] page errors: []",
-  "[1134s] external requests: []"
+  "[34s] raf frames in 300ms: 15 hidden=false",
+  "[34s] diag {\"screen\":\"battle\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[49s] beat 0 done -> now 1 (completed 1) map=landing_future battles=1",
+  "[65s] raf frames in 300ms: 14 hidden=false",
+  "[65s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"trunks_arrival\",\"step\":5,\"kind\":\"say\",\"now\":6799.710000000003,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":38.09976063517567}}",
+  "[95s] raf frames in 300ms: 14 hidden=false",
+  "[95s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":9,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[126s] raf frames in 300ms: 16 hidden=false",
+  "[126s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"goku_arrives\",\"step\":13,\"kind\":\"say\",\"now\":6048.090000000006,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":47.160102444904815}}",
+  "[158s] raf frames in 300ms: -3 hidden=false",
+  "[158s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[158s] beat 1 done -> now 2 (completed 2) map=capsule_corp battles=2",
+  "[187s] raf frames in 300ms: 10 hidden=false",
+  "[187s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[204s] beat 2 done -> now 3 (completed 3) map=south_city battles=3",
+  "[220s] raf frames in 300ms: 11 hidden=false",
+  "[220s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[250s] raf frames in 300ms: 11 hidden=false",
+  "[250s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":6,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[255s] beat 3 done -> now 4 (completed 4) map=rocky_outskirts battles=4",
+  "[280s] raf frames in 300ms: 9 hidden=false",
+  "[280s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[316s] raf frames in 300ms: 8 hidden=false",
+  "[316s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[343s] raf frames in 300ms: 10 hidden=false",
+  "[343s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[373s] raf frames in 300ms: 11 hidden=false",
+  "[373s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":1,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[403s] raf frames in 300ms: 9 hidden=false",
+  "[403s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"ended\",\"round\":7,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[434s] raf frames in 300ms: 11 hidden=false",
+  "[434s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[464s] raf frames in 300ms: 10 hidden=false",
+  "[464s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[494s] raf frames in 300ms: 12 hidden=false",
+  "[494s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[525s] raf frames in 300ms: 11 hidden=false",
+  "[525s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[547s] beat 4 done -> now 5 (completed 5) map=rocky_outskirts battles=11",
+  "[557s] raf frames in 300ms: 13 hidden=false",
+  "[557s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"vegeta_ssj_reveal\",\"step\":6,\"kind\":\"say\",\"now\":4381.4799999999905,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":35.3442297975241}}",
+  "[587s] raf frames in 300ms: 10 hidden=false",
+  "[587s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[591s] beat 5 done -> now 6 (completed 6) map=rocky_outskirts battles=12",
+  "[617s] raf frames in 300ms: 16 hidden=false",
+  "[617s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"ended\",\"round\":4,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[649s] raf frames in 300ms: 9 hidden=false",
+  "[649s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[680s] raf frames in 300ms: 14 hidden=false",
+  "[680s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":7,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[701s] beat 6 done -> now 7 (completed 7) map=mountain_lab battles=14",
+  "[709s] raf frames in 300ms: 15 hidden=false",
+  "[709s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":1,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[740s] raf frames in 300ms: 12 hidden=false",
+  "[740s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[772s] raf frames in 300ms: 9 hidden=false",
+  "[772s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[807s] raf frames in 300ms: 10 hidden=false",
+  "[807s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[839s] raf frames in 300ms: 3 hidden=false",
+  "[839s] diag {\"screen\":\"world\",\"overlay\":\"rewards\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[870s] raf frames in 300ms: 13 hidden=false",
+  "[870s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[900s] raf frames in 300ms: 11 hidden=false",
+  "[900s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[933s] raf frames in 300ms: 11 hidden=false",
+  "[933s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[964s] raf frames in 300ms: 13 hidden=false",
+  "[964s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[976s] beat 7 done -> now 8 (completed 8) map=lab_inner battles=19",
+  "[994s] raf frames in 300ms: 17 hidden=false",
+  "[994s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":{\"id\":\"androids_awakened\",\"step\":19,\"kind\":\"caption\",\"now\":3894.849999999999,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":40.754264574782425}}",
+  "[1018s] beat 8 done -> now 9 (completed 9) map=lab_inner battles=20",
+  "[1024s] raf frames in 300ms: 9 hidden=false",
+  "[1024s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":1,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1054s] raf frames in 300ms: 14 hidden=false",
+  "[1054s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1054s] beat 9 done -> now 10 (completed 10) map=capsule_corp battles=21",
+  "[1084s] raf frames in 300ms: 13 hidden=false",
+  "[1084s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1099s] beat 10 done -> now 11 (completed 11) map=gingertown battles=22",
+  "[1116s] raf frames in 300ms: 9 hidden=false",
+  "[1116s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1150s] raf frames in 300ms: 11 hidden=false",
+  "[1150s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1186s] raf frames in 300ms: 9 hidden=false",
+  "[1186s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1216s] raf frames in 300ms: 13 hidden=false",
+  "[1216s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"kami_merge\",\"step\":9,\"kind\":\"say\",\"now\":5171.419999999969,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":34.36073010182979}}",
+  "[1220s] beat 11 done -> now 12 (completed 12) map=lookout battles=22",
+  "[1247s] raf frames in 300ms: 10 hidden=false",
+  "[1247s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":7,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1279s] raf frames in 300ms: 9 hidden=false",
+  "[1279s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"cell_origin\",\"step\":4,\"kind\":\"say\",\"now\":5198.130000000074,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":27.906540711615342}}",
+  "[1292s] beat 12 done -> now 13 (completed 13) map=gingertown battles=23",
+  "[1310s] raf frames in 300ms: 2 hidden=false",
+  "[1310s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1340s] raf frames in 300ms: 9 hidden=false",
+  "[1340s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[1349s] beat 13 done -> now 14 (completed 14) map=gingertown battles=24",
+  "[1371s] raf frames in 300ms: 9 hidden=false",
+  "[1371s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":1,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1401s] raf frames in 300ms: 11 hidden=false",
+  "[1401s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1435s] raf frames in 300ms: 11 hidden=false",
+  "[1435s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[1436s] beat 14 done -> now 15 (completed 15) map=android_island battles=26",
+  "[1466s] raf frames in 300ms: 12 hidden=false",
+  "[1466s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":11,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1481s] beat 15 done -> now 16 (completed 16) map=android_island battles=27",
+  "[1496s] raf frames in 300ms: 12 hidden=false",
+  "[1496s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":1,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1526s] raf frames in 300ms: 9 hidden=false",
+  "[1526s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[1531s] beat 16 done -> now 17 (completed 17) map=capsule_corp battles=28",
+  "[1556s] raf frames in 300ms: 11 hidden=false",
+  "[1556s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1586s] raf frames in 300ms: 11 hidden=false",
+  "[1586s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":6,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1592s] beat 17 done -> now 18 (completed 18) map=time_chamber battles=29",
+  "[1617s] raf frames in 300ms: 10 hidden=false",
+  "[1617s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1647s] raf frames in 300ms: 12 hidden=false",
+  "[1647s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":8,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1677s] raf frames in 300ms: 14 hidden=false",
+  "[1677s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"cell_absorbs_18\",\"step\":15,\"kind\":\"say\",\"now\":6491.430000000069,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":36.773179450168925}}",
+  "[1707s] raf frames in 300ms: 14 hidden=false",
+  "[1707s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"games_announced\",\"step\":9,\"kind\":\"say\",\"now\":5374.789999999968,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":35.80116207667179}}",
+  "[1725s] beat 18 done -> now 21 (completed 21) map=capsule_corp battles=33",
+  "[1737s] raf frames in 300ms: 10 hidden=false",
+  "[1737s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1767s] raf frames in 300ms: 11 hidden=false",
+  "[1767s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[1794s] beat 21 done -> now 22 (completed 22) map=time_chamber battles=34",
+  "[1800s] raf frames in 300ms: 2 hidden=false",
+  "[1800s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1828s] raf frames in 300ms: 8 hidden=false",
+  "[1828s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1859s] raf frames in 300ms: 7 hidden=false",
+  "[1859s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[1891s] raf frames in 300ms: 8 hidden=false",
+  "[1891s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":null}",
+  "[1907s] beat 22 done -> now 23 (completed 23) map=capsule_corp battles=35",
+  "[1920s] raf frames in 300ms: 10 hidden=false",
+  "[1920s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1950s] raf frames in 300ms: 10 hidden=false",
+  "[1950s] diag {\"screen\":\"world\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":false,\"cut\":null}",
+  "[1981s] raf frames in 300ms: 13 hidden=false",
+  "[1981s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":10,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2011s] raf frames in 300ms: 11 hidden=false",
+  "[2011s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"sixteen_stands\",\"step\":11,\"kind\":\"say\",\"now\":5951.4200000000155,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":33.451258845786604}}",
+  "[2041s] raf frames in 300ms: 9 hidden=false",
+  "[2041s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2071s] raf frames in 300ms: 11 hidden=false",
+  "[2071s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2102s] raf frames in 300ms: 11 hidden=false",
+  "[2102s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":4,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2133s] raf frames in 300ms: 13 hidden=false",
+  "[2133s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":true,\"script\":true,\"cut\":{\"id\":\"goku_sacrifice\",\"step\":4,\"kind\":\"say\",\"now\":3363.2200000000194,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":34.55664214935727}}",
+  "[2163s] raf frames in 300ms: 10 hidden=false",
+  "[2163s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"anim\",\"round\":2,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2193s] raf frames in 300ms: 13 hidden=false",
+  "[2193s] diag {\"screen\":\"battle\",\"overlay\":null,\"phase\":\"ended\",\"round\":3,\"cur\":null,\"tut\":false,\"paused\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2223s] raf frames in 300ms: 11 hidden=false",
+  "[2223s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":{\"id\":\"dragon_wish\",\"step\":13,\"kind\":\"caption\",\"now\":9397.920000000018,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":28.31099228293742}}",
+  "[2254s] raf frames in 300ms: 10 hidden=false",
+  "[2254s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":{\"id\":\"future_epilogue\",\"step\":2,\"kind\":\"card\",\"now\":1599.9499999999534,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":31.904770273396913}}",
+  "[2284s] raf frames in 300ms: 10 hidden=false",
+  "[2284s] diag {\"screen\":\"cutscene\",\"overlay\":null,\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":{\"id\":\"last_morning\",\"step\":14,\"kind\":\"fade\",\"now\":10187.909999999998,\"paused\":false,\"active\":true,\"visible\":true,\"fps\":36.294791949008015}}",
+  "[2314s] raf frames in 300ms: 9 hidden=false",
+  "[2314s] diag {\"screen\":\"world\",\"overlay\":\"credits\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2344s] raf frames in 300ms: 9 hidden=false",
+  "[2344s] diag {\"screen\":\"world\",\"overlay\":\"credits\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2374s] raf frames in 300ms: 10 hidden=false",
+  "[2374s] diag {\"screen\":\"world\",\"overlay\":\"credits\",\"tut\":false,\"guard\":false,\"cmd\":false,\"dlg\":false,\"script\":true,\"cut\":null}",
+  "[2401s] FINAL {\"beat\":30,\"completed\":30,\"flags\":[\"p01_done\",\"p01_cleared\",\"trunks_ssj_unlocked\",\"warning_delivered\",\"medicine_received\",\"three_years_training\",\"goku_ssj_unlocked\",\"goku_sick\",\"android19_sighted\",\"android19_defeated\",\"vegeta_ssj_unlocked\",\"gero_fled\",\"lab_door_open\",\"lab_security_down\",\"androids_awakened\",\"android18_seen\",\"cell_imperfect_seen\",\"piccolo_kami_merged\",\"cell_named\",\"gingertown_evacuated\",\"piccolo_vs_17\",\"android16_met\",\"cell_absorbed_17\",\"vegeta_ascended_unlocked\",\"trunks_ultra_unlocked\",\"vegeta_vs_semi\",\"cell_perfect\",\"cell_games_announced\",\"gohan_ssj_unlocked\",\"goku_recovered\",\"teamwork_exam_done\",\"ponr_accepted\",\"games_started\",\"android16_destroyed\",\"gohan_ssj2_unlocked\",\"goku_sacrifice\",\"cell_super_perfect\",\"cell_final_defeated\",\"credits_seen\",\"postgame_unlocked\"],\"stats\":{\"playMs\":903518.6499999975,\"battlesWon\":42,\"battlesLost\":0,\"randomBattles\":13,\"turns\":693,\"perfectGuards\":144,\"goodGuards\":33,\"rageArts\":15,\"stepsTaken\":2530,\"itemsUsed\":5},\"postgame\":{},\"cutscenes\":[]}",
+  "[2401s] page errors: []",
+  "[2401s] external requests: []"
  ]
 }

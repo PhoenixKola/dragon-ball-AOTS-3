@@ -10,7 +10,7 @@ HOW TO PLAY
 CONTROLS
 Move: WASD / arrows (Shift = run)   Interact: E / Enter / Space / Z   Menu: Tab or M   Back: X / Backspace (Esc is best-effort)
 Fullscreen: F   Active Guard in battle: press 1 / 2 / 3 (the targeted fighter's slot) as the ring closes   Pause battle: P
-Skip dialogue: K   Gamepad: A confirm, B back, Start menu, X/Y/RB guard slots 1/2/3, D-pad/stick move.
+Skip dialogue: K   Conversation log: H   Auto-advance: the Auto button on the dialogue box, or Options   Gamepad: A confirm, B back, Start menu, X/Y/RB guard slots 1/2/3, D-pad/stick move.
 
 SAVES
 Saved in this browser's local storage under the aots3.cell.v1.* namespace (3 slots + autosave, with backup copies).
